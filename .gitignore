@@ -19,6 +19,7 @@
 *.tmp
 *.log
 *~
+_site/
 
 # Extensionless compiled binaries (gcc/clang default output)
 /attempt
