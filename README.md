@@ -8,7 +8,10 @@
 2. 再读 [`course/STUDENT_PROFILE.md`](course/STUDENT_PROFILE.md) 与 [`course/TEACHING_PROTOCOL.md`](course/TEACHING_PROTOCOL.md)：长期约束和教学规则。
 3. 题目统一从 [`problems/README.md`](problems/README.md) 进入，不直接把 `problems/` 的文件数量当作待办数量。
 
-训练统计网页的源码位于 [`stats/index.html`](stats/index.html)，由 GitHub Pages workflow 将 `stats/` 目录作为站点根目录发布。
+训练统计网页的源码位于 [`stats/index.html`](stats/index.html)，由 GitHub Pages workflow 发布。发布时 `stats/` 的内容同时部署在站点根目录和 `/stats/` 路径下，因此以下两个地址均可访问，页面以相对路径加载同目录的 `data.json`：
+
+- https://roelatriper.github.io/algorithm-practice/
+- https://roelatriper.github.io/algorithm-practice/stats/index.html
 
 ## 目录职责
 
