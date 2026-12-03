@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-10-19T17:36:47.749Z",
-  "totalFiles": 82,
-  "totalPush": 84,
+  "generatedAt": "2026-12-03T08:14:09.870Z",
+  "totalFiles": 176,
+  "totalPush": 121,
   "files": [
     {
       "name": "区间调度贪心.cpp",
@@ -202,10 +202,394 @@
       "code": "//tmp file.the code could be changed at any time.plz backup important code before it change.\n\n#include <iostream>\n#include <algorithm>\n#include <vector>\n#include <queue>\n#include <stack>\n\nusing namespace std;\n\nint main(){\n    int n,k,ans,sum=0;\n    cin >> n >> k;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    for(int i=0;i<n;i++){\n        if(i-k>=0)sum-=a[i-k];\n        sum+=a[i];\n        if(i<(k-1))continue;\n        if(i==(k-1)){ans=sum;continue;}\n        if(i>(k-1) && ans<sum)ans=sum;\n    }\n    cout << ans << endl;\n\n    return 0;\n}\n"
     },
     {
+      "name": "attempt-2026-10-21-1445.cpp",
+      "path": "problems/course/019-sliding-window-min-length/attempts/attempt-2026-10-21-1445.cpp",
+      "size": 473,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\n\nint main(){\n    int n,q,left=0,right=0,ans=-1,sum=0;\n    cin >> n >> q;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    for(int i=0;i<n;i++){\n        sum+=a[right++];\n        while((sum>=q) && (left<=right)){\n            if(sum=q)(ans>=(right-left+1))?1:(ans=right-left+1);\n            sum-=a[left++];\n        }\n    }cout << ans << endl;\n    \n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-10-26-1540.cpp",
+      "path": "problems/course/015-prefix-sums/attempts/attempt-2026-10-26-1540.cpp",
+      "size": 799,
+      "code": "#include <iostream>\n#include <vector>\n\n\nusing namespace std;\nint main(){\n    int n,q;\n    cin >> n >> q;\n    vector<unsigned int> s(n),each(n),ans(q);\n    for(int i=0;i<n;i++){\n        int buffer;\n        cin >> buffer;\n        if(buffer>=60 && i==0){\n            s[0]=1;\n            each[0]=1;\n        }else{\n            s[0]=0;\n            each[0]=0;\n        }\n        if(buffer>=60 && i!=0){\n            s[i]+=(s[i-1]+1);\n            each[i]=1;\n        }else {\n            s[i]+=s[i-1];\n            each[i]=0;\n        }\n    }\n    vector<vector<int> > query(q,vector<int>(2));\n    for(int i=0;i<q;i++){\n        cin >> query[i][0] >> query[i][1];\n        ans[i]=s[query[i][1]-1]-s[query[i][0]-1]+each[query[i][0]-1];\n    }for(int i=0;i<q;i++){\n        cout << ans[i]<< endl;\n    }\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-10-26-1710.cpp",
+      "path": "problems/course/015-prefix-sums/attempts/attempt-2026-10-26-1710.cpp",
+      "size": 880,
+      "code": "#include <iostream>\n#include <vector>\n\n\nusing namespace std;\nint main(){\n    int n,q,buffer;\n    cin >> n >> q;\n    vector<unsigned int> s(n),each(n),ans(q);\n    for(int i=0;i<n;i++){\n        cin >> buffer;\n        if(i==0){\n            if(buffer>=60){\n                s[0]=1;\n                each[0]=1;\n            }else {\n                s[0]=0;\n                each[0]=0;\n            }\n        }else if(i!=0){\n            if(buffer>=60){\n                s[i]+=(s[i-1]+1);\n                each[i]=1;\n            }else {\n                s[i]+=s[i-1];\n                each[i]=0;\n            }\n        }\n    }\n    vector<vector<int> > query(q,vector<int>(2));\n    for(int i=0;i<q;i++){\n        cin >> query[i][0] >> query[i][1];\n        ans[i]=s[query[i][1]-1]-s[query[i][0]-1]+each[query[i][0]-1];\n    }for(int i=0;i<q;i++){\n        cout << ans[i]<< endl;\n    }\n\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-10-26-1830.cpp",
+      "path": "problems/course/020-difference-range-add/attempts/attempt-2026-10-26-1830.cpp",
+      "size": 831,
+      "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint main(){\n    int n,m,nl,nr;\n    cin >> n >> m;\n    vector<vector<int> > edit(m,vector<int>(3));\n    vector<int> a(n),delta(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n        delta[i]=(i==0?a[i]:a[i]-a[i-1]);\n    }\n    for(int i=0;i<m;i++){\n        for(int j=0;j<3;j++)cin >> edit[i][j];\n        nl=(edit[i][0]-1);\n        nr=(edit[i][1]==n?-1:edit[i][1]);\n        delta[nl]+=edit[i][2];\n        if(nr==-1)continue;\n        delta[nr]-=edit[i][2];\n    }\n    cout << delta[0] << endl;\n    for(int i=1;i<n;i++){\n        delta[i]+=delta[i-1];\n        cout << delta[i]<< endl;\n    }\n    return 0;\n}\n\n// u need to be aware of the actual output than problem output.some oj equal '\\n' as no output.\n// better to follow the rulesets according to problem output sample.\n"
+    },
+    {
+      "name": "attempt-2026-10-26-2247.cpp",
+      "path": "problems/course/018-fixed-window-max-sum/attempts/attempt-2026-10-26-2247.cpp",
+      "size": 431,
+      "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint main(){\n    int n,k,tmp=0,ans;\n    cin >> n >> k;\n    vector<int> a(n); \n    for(int i=0;i<n;i++){\n        cin >> a[i];\n        tmp+=a[i];\n        if(i+1==k){\n            ans=tmp;\n        }\n        if(i+1>k){\n            tmp-=a[i-k];\n            tmp>ans?ans=tmp:1;\n        }\n    }\n    cout << ans << endl;\n    return 0;\n}\n\n//减去i-k，加上i；在i+1地方实现\n"
+    },
+    {
+      "name": "attempt-2026-10-27-1056.cpp",
+      "path": "problems/course/019-sliding-window-min-length/attempts/attempt-2026-10-27-1056.cpp",
+      "size": 391,
+      "code": "#include <iostream>\n#include <vector>\n#include <stdlib.h>\n\nusing namespace std;\n\nint main(){\n    int n,tar,ans=0,sum=0,l=0;\n    cin >> n >> tar;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    for(int i=0;i<n;i++){\n        sum+=a[i];\n        for(;sum>=tar;l++){\n            sum-=a[l];\n            ans=i-l+1;\n        }\n    }cout << ans << endl;\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-10-27-1145.cpp",
+      "path": "problems/course/019-sliding-window-min-length/attempts/attempt-2026-10-27-1145.cpp",
+      "size": 418,
+      "code": "#include <iostream>\n#include <vector>\n#include <stdlib.h>\n\nusing namespace std;\n\nint main(){\n    int n,tar,ans=0,sum=0,l=0;\n    cin >> n >> tar;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    for(int i=0;i<n;i++){\n        sum+=a[i];\n        for(;sum>=tar;l++){\n            sum-=a[l];\n            ans=((i-l+1<ans||ans==0)?i-l+1:ans);\n        }\n    }cout << ans << endl;\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-10-27-1712.cpp",
+      "path": "problems/course/016-binary-search/variants/2026-10-27-first-at-least/attempts/attempt-2026-10-27-1712.cpp",
+      "size": 907,
+      "code": "#include <iostream>\n#include <vector>\n#include <queue>\n\nusing namespace std;\n\nint main(){\n    int n,q,l=0,r,mid;\n    queue<int> tmp;\n    cin >> n >> q;\n    vector<int> a(n),query(q),ans(q,-1);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    for(int i=0;i<q;i++){\n        cin >> query[i];\n    }\n    for(int i=0;i<q;i++){\n        l=0;r=n-1;mid=n-1;\n        while(r>=l){\n            mid=(l+r)/2;\n            if(a[mid]>=query[i]){\n                ans[i]=((ans[i]>mid||ans[i]==-1)?(mid+1):ans[i]);\n                r=mid-1;\n            }else {\n                l=mid+1;\n            }\n        }cout << ans[i] << endl;\n    }\n\n\n    return 0;\n}\n\n//若 a[mid] >= x，为什么不能立即返回 mid？接下来还要保留哪一侧继续找？\n//若 a[mid] < x，可以确定排除哪一部分？\n/*\n    应该找左边，直到找到完数组以确定没有任何更前面的数字。\n    排除左边。\n\n*/\n"
+    },
+    {
+      "name": "attempt-2026-10-27-2347.cpp",
+      "path": "problems/course/020-difference-range-add/attempts/attempt-2026-10-27-2347.cpp",
+      "size": 807,
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main(){\n    int n,m,nr;\n    cin >> n >> m;\n    vector<int> a(n),delta(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n        delta[i]=(i==0?a[i]:(a[i]-a[i-1]));\n    }\n    vector<vector<int> > query(m,vector<int>(3));\n    for(int i=0;i<m;i++){\n        for(int j=0;j<3;j++)cin >> query[i][j];\n        delta[query[i][0]-1]+=query[i][2];\n        nr=query[i][1];\n        if(nr<n)delta[nr]-=query[i][2];\n    }\n    for(int i=0;i<n;i++){\n        if(i>0)delta[i]+=delta[i-1];\n        cout << delta[i] << \" \";\n    }cout << endl;\n\n    return 0;\n}\n\n/*\nd[i] 表示什么？\n区间 [l,r] 加 k 时，需要修改差分数组的哪两个位置？\n所有修改结束后，怎样恢复最终数组？\n- 数组的差分。\n- l-1,r\n- delta[i]+=delta[i-1];\n*/"
+    },
+    {
+      "name": "attempt-2026-10-28-1611.cpp",
+      "path": "problems/course/017-two-pointers-pair-sum/attempts/attempt-2026-10-28-1611.cpp",
+      "size": 362,
+      "code": "#include <iostream>\n#include <vector>\n#define ll long long int\nusing namespace std;\n\nint main(){\n    int n,target,l=0,r;\n    ll ans=0;\n    cin >> n >> target;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }r=n-1;\n    while(l<r){\n       (a[l]+a[r]<=target)?ans+=(r-(l++)):r-=1; \n    }cout << ans << endl;\n\n\n    return 0;\n}\n\n//migration."
+    },
+    {
+      "name": "attempt-2026-10-29-0954.cpp",
+      "path": "problems/course/021-greedy-minimum-waiting/attempts/attempt-2026-10-29-0954.cpp",
+      "size": 435,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n#define ll long long\nbool istrue(int a,int b){\n    return a<b;\n}\n\nint main(){\n    ll int n,elapsed=0,ans=0;\n    cin >> n;\n    vector<ll int> t(n);\n    for(ll int i=0;i<n;i++){\n        cin >> t[i];\n    }\n    sort(t.begin(),t.end(),istrue);\n    for(ll int i=0;i<n;i++){\n        ans+=elapsed;\n        elapsed+=t[i];\n    }cout << ans << endl;\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-10-29-1105-original.cpp",
+      "path": "problems/course/022-greedy-two-person-boats/attempts/attempt-2026-10-29-1105-original.cpp",
+      "size": 482,
+      "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint main(){\n    int n,goal,left=0,right,ans=0;\n    cin >> n >> goal;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }right=n-1;\n    while(left<right){\n        if(a[left]+a[right]>goal){\n            ans++;\n            right--;\n        }\n        if(a[left]+right<=goal){\n            left++;right--;\n            ans++;\n        }\n    }if(left==right)ans++;\n    cout << ans << endl;\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-10-29-1105.cpp",
+      "path": "problems/course/022-greedy-two-person-boats/attempts/attempt-2026-10-29-1105.cpp",
+      "size": 534,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\n\nint main(){\n    int n,goal,left=0,right,ans=0;\n    cin >> n >> goal;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }right=n-1;\n    sort(a.begin(),a.end());\n    while(left<right){\n        if(a[left]+a[right]>goal){\n            ans++;\n            right--;\n        }\n        if(a[left]+a[right]<=goal){\n            left++;right--;\n            ans++;\n        }\n    }if(left==right)ans++;\n    cout << ans << endl;\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-10-29-1126-fixed-expression.cpp",
+      "path": "problems/course/022-greedy-two-person-boats/attempts/attempt-2026-10-29-1126-fixed-expression.cpp",
+      "size": 485,
+      "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint main(){\n    int n,goal,left=0,right,ans=0;\n    cin >> n >> goal;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }right=n-1;\n    while(left<right){\n        if(a[left]+a[right]>goal){\n            ans++;\n            right--;\n        }\n        if(a[left]+a[right]<=goal){\n            left++;right--;\n            ans++;\n        }\n    }if(left==right)ans++;\n    cout << ans << endl;\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-10-29-1457-fragment.cpp",
+      "path": "problems/course/H01-hash-table-basic/attempts/attempt-2026-10-29-1457-fragment.cpp",
+      "size": 154,
+      "code": "void addOne(int key){for(int i=0;i<buckets[bucketIndex(key)].size();i++)bucket[bucketIndex()][i]==key?value++:1;buckets[bucketindex(key)].pushback(key);}\n"
+    },
+    {
+      "name": "attempt-2026-10-29-1507-addone-fill.cpp",
+      "path": "problems/course/H01-hash-table-basic/attempts/attempt-2026-10-29-1507-addone-fill.cpp",
+      "size": 130,
+      "code": "buckets[index][i].key==key\nbuckets[index][i].count++;\nEntry tmp;\ntmp.key=key;tmp.count=1;\nbuckets[index].push_back(tmp);\nreturn ;\n"
+    },
+    {
+      "name": "attempt-2026-10-29-1609-getcount-fill.cpp",
+      "path": "problems/course/H01-hash-table-basic/attempts/attempt-2026-10-29-1609-getcount-fill.cpp",
+      "size": 67,
+      "code": "buckets[index][i].key=key\nbuckets[index][i].count=count\nreturn -1;\n"
+    },
+    {
+      "name": "attempt-2026-10-30-1929-original.cpp",
+      "path": "problems/course/019-sliding-window-min-length/variants/2026-10-30-max-length-at-most/attempts/attempt-2026-10-30-1929-original.cpp",
+      "size": 460,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\n\nusing namespace std;\n\nint main(){\n    int j,n,target,tmp=0,ans=0,nl=0;\n    cin >> n >> target;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    for(int i=0;i<n;i++){\n        tmp+=a[i];\n        for(j=nl;(tmp>=target || j<=i);j++)tmp-=a[j];\n        if(ans>=j-nl+2 || (ans==0 && tmp!=0)){\n            ans=j-nl+2;nl=j;\n        }\n    }cout << ans << endl;\n\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-10-30-1929.cpp",
+      "path": "problems/course/019-sliding-window-min-length/variants/attempt-2026-10-30-1929.cpp",
+      "size": 446,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\n\nusing namespace std;\n\nint main(){\n    int j,n,target,tmp=0,ans=0,nl=0;\n    cin >> n >> target;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    for(int i=0;i<n;i++){\n        tmp+=a[i];\n        for(j=nl;tmp>target;j++)tmp-=a[j];\n        if(ans<=i-j+1 || (ans==0 && tmp!=0)){\n            ans=i-j+1;\n        }nl=j;\n    }cout << ans << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-10-30-comparison-edit.cpp",
+      "path": "problems/course/019-sliding-window-min-length/variants/2026-10-30-max-length-at-most/attempts/attempt-2026-10-30-comparison-edit.cpp",
+      "size": 447,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\n\nusing namespace std;\n\nint main(){\n    int j,n,target,tmp=0,ans=0,nl=0;\n    cin >> n >> target;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    for(int i=0;i<n;i++){\n        tmp+=a[i];\n        for(j=nl;tmp>target;j++)tmp-=a[j];\n        if(ans<=i-j+1 || (ans==0 && tmp!=0)){\n            ans=i-j+1;nl=j;\n        }\n    }cout << ans << endl;\n\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-10-30-complete.cpp",
+      "path": "problems/course/H01-hash-table-basic/attempts/attempt-2026-10-30-complete.cpp",
+      "size": 1080,
+      "code": "//first attempt at 20:30\n#include <iostream>\n#include <cmath>\n#include <vector>\n\nusing namespace std;\nstruct entry{\n    int key,value;\n};\nvector<vector<entry> > buckets(7);\n\nvoid keystore(const int &key){\n    int tmp=key%7;\n    tmp<0?tmp+=7:1;\n    for(int j=0;j<static_cast<int>(buckets[tmp].size());j++){\n        if(buckets[tmp][j].key==key){\n            buckets[tmp][j].value+=1;\n            return ;\n        }\n    }\n    entry ttmp;\n    ttmp.key=key;ttmp.value=1;\n    buckets[tmp].push_back(ttmp);\n    return ;\n}\n\nint getvalue(const int &key){\n    int tmp=key%7;\n    tmp<0?tmp+=7:1;\n    for(int j=0;j<static_cast<int>(buckets[tmp].size());j++){\n        if(buckets[tmp][j].key==key)return buckets[tmp][j].value;\n    }\n    return 0;\n}\n\n\nint main(){\n    int n,q;\n    cin >> n >> q;\n    vector<int> a(n);\n    vector<int> query(q),ans(q);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n        keystore(a[i]);\n    }for(int i=0;i<q;i++){\n        cin >> query[i];\n        ans[i]=getvalue(query[i]);\n    }\n    for(int i=0;i<q;i++){\n        cout << ans[i] << endl;\n    }\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-10-30-complete.cpp",
+      "path": "problems/course/H03-first-repeated-key/attempt-2026-10-30-complete.cpp",
+      "size": 1019,
+      "code": "//first attempt at 20:30\n#include <iostream>\n#include <vector>\n\nusing namespace std;\nstruct entry{\n    int key,value;\n};\nint altogether=10003;\nvector<vector<entry> > buckets(altogether);\n\nvoid keystore(const int &key){\n    int tmp=key%altogether;\n    tmp<0?tmp+=altogether:1;\n    for(int j=0;j<static_cast<int>(buckets[tmp].size());j++){\n        if(buckets[tmp][j].key==key){\n            buckets[tmp][j].value+=1;\n            return ;\n        }\n    }\n    entry ttmp;\n    ttmp.key=key;ttmp.value=1;\n    buckets[tmp].push_back(ttmp);\n    return ;\n}\n\nint getvalue(const int &key){\n    int tmp=key%altogether;\n    tmp<0?tmp+=altogether:1;\n    for(int j=0;j<static_cast<int>(buckets[tmp].size());j++){\n        if(buckets[tmp][j].key==key)return buckets[tmp][j].value;\n    }\n    return 0;\n}\n\nint main(){\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n        if(getvalue(a[i])>0){cout << i+1<< endl;return 0;}\n        keystore(a[i]);\n    }\n    cout << 0 << endl;\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-10-30-condition-edit.cpp",
+      "path": "problems/course/019-sliding-window-min-length/variants/2026-10-30-max-length-at-most/attempts/attempt-2026-10-30-condition-edit.cpp",
+      "size": 450,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\n\nusing namespace std;\n\nint main(){\n    int j,n,target,tmp=0,ans=0,nl=0;\n    cin >> n >> target;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    for(int i=0;i<n;i++){\n        tmp+=a[i];\n        for(j=nl;tmp>=target;j++)tmp-=a[j];\n        if(ans>=j-nl+2 || (ans==0 && tmp!=0)){\n            ans=j-nl+2;nl=j;\n        }\n    }cout << ans << endl;\n\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-10-30-final.cpp",
+      "path": "problems/course/019-sliding-window-min-length/variants/2026-10-30-max-length-at-most/attempts/attempt-2026-10-30-final.cpp",
+      "size": 447,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\n\nusing namespace std;\n\nint main(){\n    int j,n,target,tmp=0,ans=0,nl=0;\n    cin >> n >> target;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    for(int i=0;i<n;i++){\n        tmp+=a[i];\n        for(j=nl;tmp>target;j++)tmp-=a[j];\n        if(ans<=i-j+1 || (ans==0 && tmp!=0)){\n            ans=i-j+1;\n        }nl=j;\n    }cout << ans << endl;\n\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-10-30-length-edit.cpp",
+      "path": "problems/course/019-sliding-window-min-length/variants/2026-10-30-max-length-at-most/attempts/attempt-2026-10-30-length-edit.cpp",
+      "size": 447,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\n\nusing namespace std;\n\nint main(){\n    int j,n,target,tmp=0,ans=0,nl=0;\n    cin >> n >> target;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    for(int i=0;i<n;i++){\n        tmp+=a[i];\n        for(j=nl;tmp>target;j++)tmp-=a[j];\n        if(ans>=i-j+1 || (ans==0 && tmp!=0)){\n            ans=i-j+1;nl=j;\n        }\n    }cout << ans << endl;\n\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-10-30-original.cpp",
+      "path": "problems/course/H03-first-repeated-key/attempts/attempt-2026-10-30-original.cpp",
+      "size": 1022,
+      "code": "//first attempt at 20:30\n#include <iostream>\n#include <vector>\n\nusing namespace std;\nstruct entry{\n    int key,value;\n};\nint altogether=10003;\nvector<vector<entry> > buckets(altogether);\n\nvoid keystore(const int &key){\n    int tmp=key%altogether;\n    tmp<0?tmp+=altogether:1;\n    for(int j=0;j<static_cast<int>(buckets[tmp].size());j++){\n        if(buckets[tmp][j].key==key){\n            buckets[tmp][j].value+=1;\n            return ;\n        }\n    }\n    entry ttmp;\n    ttmp.key=key;ttmp.value=1;\n    buckets[tmp].push_back(ttmp);\n    return ;\n}\n\nint getvalue(const int &key){\n    int tmp=key%altogether;\n    tmp<0?tmp+=altogether:1;\n    for(int j=0;j<static_cast<int>(buckets[tmp].size());j++){\n        if(buckets[tmp][j].key==key)return buckets[tmp][j].value;\n    }\n    return 0;\n}\n\n\nint main(){\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n        if(getvalue(a[i])>0){cout << i+1<< endl;return 0;}\n        keystore(a[i]);\n    }\n    cout << -1 << endl;\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-10-31-1011.cpp",
+      "path": "problems/course/023-min-cost-stairs/attempts/attempt-2026-10-31-1011.cpp",
+      "size": 574,
+      "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint main(){\n    int_fast64_t n;\n    cin >> n;\n    vector<int_fast64_t> cost(n);\n    for(int i=0;i<n;i++){\n        cin >> cost[i];\n    }\n    vector<int_fast64_t> dp(n+1);\n    if(n==1||n==0){\n        cout << 1 << endl;\n        return 0;\n    }\n    dp[0]=static_cast<int_fast64_t>(0);dp[1]=static_cast<int_fast64_t>(cost[0]);\n    for(int i=2;i<=n;i++){\n        dp[i]=\n        ((dp[i-1]+cost[i-1])>(dp[i-2]+cost[i-1]))?\n        (dp[i-2]+cost[i-1]):(dp[i-1]+cost[i-1]);\n    }\n    cout << dp[n] << endl;\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-10-31-1111.cpp",
+      "path": "problems/course/024-grid-min-path-sum/attempts/attempt-2026-10-31-1111.cpp",
+      "size": 806,
+      "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\n\nint main(){\n    int n,m;\n    cin >> n >> m;\n    vector<vector<long long int> > cost(n,vector<long long int>(m));\n    vector<vector<long long int> > dp(n,vector<long long int>(m));\n    for(int i=0;i<n;i++){\n        for(int j=0;j<m;j++){\n            cin >> cost[i][j];\n            if(i==0&&j==0)dp[0][0]=cost[0][0];\n            else {\n                if(i==0){\n                    dp[0][j]=cost[0][j]+dp[0][j-1];\n                    continue;\n                }else if(j==0){\n                    dp[i][0]=cost[i][0]+dp[i-1][0];\n                    continue;\n                }\n                dp[i][j]=(((dp[i][j-1])>(dp[i-1][j]))?dp[i-1][j]:dp[i][j-1])+cost[i][j];\n            }\n        } \n    }\n    cout << dp[n-1][m-1] << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-10-31-final.cpp",
+      "path": "problems/course/H03-first-repeated-key/attempts/attempt-2026-10-31-final.cpp",
+      "size": 1021,
+      "code": "//first attempt at 20:30\n#include <iostream>\n#include <vector>\n\nusing namespace std;\nstruct entry{\n    int key,value;\n};\nint altogether=10003;\nvector<vector<entry> > buckets(altogether);\n\nvoid keystore(const int &key){\n    int tmp=key%altogether;\n    tmp<0?tmp+=altogether:1;\n    for(int j=0;j<static_cast<int>(buckets[tmp].size());j++){\n        if(buckets[tmp][j].key==key){\n            buckets[tmp][j].value+=1;\n            return ;\n        }\n    }\n    entry ttmp;\n    ttmp.key=key;ttmp.value=1;\n    buckets[tmp].push_back(ttmp);\n    return ;\n}\n\nint getvalue(const int &key){\n    int tmp=key%altogether;\n    tmp<0?tmp+=altogether:1;\n    for(int j=0;j<static_cast<int>(buckets[tmp].size());j++){\n        if(buckets[tmp][j].key==key)return buckets[tmp][j].value;\n    }\n    return 0;\n}\n\n\nint main(){\n    int n;\n    cin >> n;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n        if(getvalue(a[i])>0){cout << i+1<< endl;return 0;}\n        keystore(a[i]);\n    }\n    cout << 0 << endl;\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-11-02-1516.cpp",
+      "path": "problems/course/025-zero-one-knapsack/attempts/attempt-2026-11-02-1516.cpp",
+      "size": 533,
+      "code": "#include <iostream>\n#include <vector>\n\n#define ll long long \nusing namespace std;\n\nint main(){\n    int n,w;\n    cin >> n >> w;\n    vector<ll int> weight(n),value(n);\n    for(int i=0;i<n;i++){\n        cin >> weight[i] >> value[i];\n    }\n    vector<ll int> dp(w+1);\n    for(int i=0;i<w+1;i++){dp[i]=0;}\n    for(int i=0;i<n;i++){\n        for(int c=w;c>=0;c--){\n            if(c-weight[i]>=0)dp[c]=(dp[c-weight[i]]+value[i]>dp[c])?(dp[c-weight[i]]+value[i]):dp[c];            \n        }\n    }\n    cout << dp[w] << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-02-1549-2d-original.cpp",
+      "path": "problems/course/025-zero-one-knapsack/attempts/attempt-2026-11-02-1549-2d-original.cpp",
+      "size": 693,
+      "code": "#include <iostream>\n#include <vector>\n#define ll long long\nusing namespace std;\n\nint main(){\n    int n,w;\n    cin >> n >> w;\n    vector<int> weight(n),value(n);\n    for(int i=0;i<n;i++)cin >> weight[i] >> value[i];\n    vector<vector<int> > dp(n,vector<int>(w+1));\n    for(int i=0;i<n;i++){\n        for(int c=0;c<w+1;c++)dp[i][c]=0;\n    }\n    for(int i=0;i<n;i++){\n        for(int c=w;c>0;c--){\n            if(c-weight[i]>=0){\n                if(i!=0)dp[i][c]=\n                dp[i-1][c-weight[i]]+value[i]>dp[i-1][c]?\n                dp[i-1][c-weight[i]]+value[i]:dp[i-1][c];\n                if(i==0)dp[0][c]=value[0];\n            }\n        }\n    }cout << dp[n-1][w] << endl;\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-11-02-1549-2d.cpp",
+      "path": "problems/course/025-zero-one-knapsack/attempts/attempt-2026-11-02-1549-2d.cpp",
+      "size": 775,
+      "code": "#include <iostream>\n#include <vector>\n#define ll long long\nusing namespace std;\n\nint main(){\n    int n,w;\n    cin >> n >> w;\n    if(n==0){cout << 0 << endl;return 0;}\n    vector<ll int> weight(n),value(n);\n    for(int i=0;i<n;i++)cin >> weight[i] >> value[i];\n    vector<vector<ll int> > dp(n,vector<ll int>(w+1));\n    for(int i=0;i<n;i++){\n        for(int c=0;c<w+1;c++)dp[i][c]=0;\n    }\n    for(int i=0;i<n;i++){\n        for(int c=w;c>0;c--){\n            if(c-weight[i]>=0){\n                if(i!=0)dp[i][c]=\n                dp[i-1][c-weight[i]]+value[i]>dp[i-1][c]?\n                dp[i-1][c-weight[i]]+value[i]:dp[i-1][c];\n                if(i==0)dp[0][c]=value[0];\n            }else i!=0?dp[i][c]=dp[i-1][c]:1;\n        }\n    }cout << dp[n-1][w] << endl;\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-02-1615-2d.cpp",
+      "path": "problems/course/025-zero-one-knapsack/attempts/attempt-2026-11-02-1615-2d.cpp",
+      "size": 769,
+      "code": "#include <iostream>\n#include <vector>\n#define ll long long\nusing namespace std;\n\nint main(){\n    int n,w;\n    cin >> n >> w;\n    if(n==0){cout << 0 << endl;return 0;}\n    vector<ll int> weight(n),value(n);\n    for(int i=0;i<n;i++)cin >> weight[i] >> value[i];\n    vector<vector<ll int> > dp(n,vector<ll int>(w+1));\n    for(int i=0;i<n;i++){\n        for(int c=0;c<w+1;c++)dp[i][c]=0;\n    }\n    for(int i=0;i<n;i++){\n        for(int c=w;c>0;c--){\n            if(c-weight[i]>=0){\n                if(i!=0)dp[i][c]=\n                dp[i-1][c-weight[i]]+value[i]>dp[i-1][c]?\n                dp[i-1][c-weight[i]]+value[i]:dp[i-1][c];\n                if(i==0)dp[0][c]=value[0];\n            }else dp[i][c]=dp[i-1][c];\n        }\n    }cout << dp[n-1][w] << endl;\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-11-02-1618-2d.cpp",
+      "path": "problems/course/025-zero-one-knapsack/attempts/attempt-2026-11-02-1618-2d.cpp",
+      "size": 776,
+      "code": "#include <iostream>\n#include <vector>\n#define ll long long\nusing namespace std;\n\nint main(){\n    int n,w;\n    cin >> n >> w;\n    if(n==0){cout << 0 << endl;return 0;}\n    vector<ll int> weight(n),value(n);\n    for(int i=0;i<n;i++)cin >> weight[i] >> value[i];\n    vector<vector<ll int> > dp(n,vector<ll int>(w+1));\n    for(int i=0;i<n;i++){\n        for(int c=0;c<w+1;c++)dp[i][c]=0;\n    }\n    for(int i=0;i<n;i++){\n        for(int c=w;c>0;c--){\n            if(c-weight[i]>=0){\n                if(i!=0)dp[i][c]=\n                dp[i-1][c-weight[i]]+value[i]>dp[i-1][c]?\n                dp[i-1][c-weight[i]]+value[i]:dp[i-1][c];\n                if(i==0)dp[0][c]=value[0];\n            }else i!=0?dp[i][c]=dp[i-1][c]:1;\n        }\n    }cout << dp[n-1][w] << endl;\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-11-02-1815.cpp",
+      "path": "problems/course/023-min-cost-stairs/attempts/attempt-2026-11-02-1815.cpp",
+      "size": 584,
+      "code": "#include <iostream>\n#include <vector>\n#define ll unsigned long long\nusing namespace std;\n\nint main(){\n    int n;\n    cin >> n;\n    vector<ll int> cost(n);\n    for(int i=0;i<n;i++){\n        cin >> cost[i];\n    }if(n==1){\n        cout << cost[0] << endl;\n        return 0;\n    }if(n==2){\n        cout << ((cost[0]>cost[1])?cost[1]:cost[0]) << endl;\n        return 0;\n    }\n    vector<ll int> dp(n);\n    dp[0]=cost[0];dp[1]=cost[0]>cost[1]?cost[1]:cost[0];\n    for(int i=2;i<n;i++){\n        dp[i]=(dp[i-1]>dp[i-2]?dp[i-2]:dp[i-1])+cost[i];\n    }cout << dp[n-1] << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-04-1421-original.cpp",
+      "path": "problems/course/020-difference-range-add/attempts/attempt-2026-11-04-1421-original.cpp",
+      "size": 786,
+      "code": "#include <iostream>\n#include <vector>\n\n#define ll long long\nusing namespace std;\n\nint main(){\n    int n,m,q;\n    cin >> n >> m >> q;\n    vector<ll int> a(n),query(q),delta(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n        delta[i]=a[i];\n        i==0?1:delta[i]-=a[i-1];\n    }vector<vector<ll int> > edit(m,vector<ll int>(3));\n    for(int i=0;i<m;i++){\n        for(int j=0;j<3;j++)cin >> edit[i][j];\n        delta[edit[i][0]-1]+=edit[i][2];\n        edit[i][1]==n ? 1 : delta[edit[i][1]]-=edit[i][2];\n    }\n    for(int i=0;i<q;i++){\n        cin >> query[i];\n    }\n    for(int i=1,tmp=0;i<n && tmp<q;i<n?i++:1){\n        if(i!=n-1)delta[i]+=delta[i-1];\n        if(query[tmp]>=i){\n            cout << delta[query[tmp]-1] << endl;\n            tmp++;\n        }\n    }\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-11-04-1421.cpp",
+      "path": "problems/course/020-difference-range-add/attempts/attempt-2026-11-04-1421.cpp",
+      "size": 784,
+      "code": "#include <iostream>\n#include <vector>\n\n#define ll long long\nusing namespace std;\n\nint main(){\n    int n,m,q;\n    cin >> n >> m >> q;\n    vector<ll int> a(n),query(q),delta(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n        delta[i]=a[i];\n        i==0?1:delta[i]-=a[i-1];\n    }vector<vector<ll int> > edit(m,vector<ll int>(3));\n    for(int i=0;i<m;i++){\n        for(int j=0;j<3;j++)cin >> edit[i][j];\n        delta[edit[i][0]-1]+=edit[i][2];\n        edit[i][1]==n ? 1 : delta[edit[i][1]]-=edit[i][2];\n    }\n    for(int i=0;i<q;i++){\n        cin >> query[i];\n    }\n    for(int i=1,tmp=0;i<=n && tmp<q;i<n?i++:1){\n        if(i!=n)delta[i]+=delta[i-1];\n        if(query[tmp]<=i){\n            cout << delta[query[tmp]-1] << endl;\n            tmp++;\n        }\n    }\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-04-1504-loop.cpp",
+      "path": "problems/course/020-difference-range-add/attempts/attempt-2026-11-04-1504-loop.cpp",
+      "size": 785,
+      "code": "#include <iostream>\n#include <vector>\n\n#define ll long long\nusing namespace std;\n\nint main(){\n    int n,m,q;\n    cin >> n >> m >> q;\n    vector<ll int> a(n),query(q),delta(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n        delta[i]=a[i];\n        i==0?1:delta[i]-=a[i-1];\n    }vector<vector<ll int> > edit(m,vector<ll int>(3));\n    for(int i=0;i<m;i++){\n        for(int j=0;j<3;j++)cin >> edit[i][j];\n        delta[edit[i][0]-1]+=edit[i][2];\n        edit[i][1]==n ? 1 : delta[edit[i][1]]-=edit[i][2];\n    }\n    for(int i=0;i<q;i++){\n        cin >> query[i];\n    }\n    for(int i=1,tmp=0;i<=n && tmp<q;i<n?i++:1){\n        if(i!=n)delta[i]+=delta[i-1];\n        if(query[tmp]>=i){\n            cout << delta[query[tmp]-1] << endl;\n            tmp++;\n        }\n    }\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-11-04-1513-fallback.cpp",
+      "path": "problems/course/020-difference-range-add/attempts/attempt-2026-11-04-1513-fallback.cpp",
+      "size": 793,
+      "code": "#include <iostream>\n#include <vector>\n\n#define ll long long\nusing namespace std;\n\nint main(){\n    int n,m,q;\n    cin >> n >> m >> q;\n    vector<ll int> a(n),query(q),delta(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n        delta[i]=a[i];\n        i==0?1:delta[i]-=a[i-1];\n    }vector<vector<ll int> > edit(m,vector<ll int>(3));\n    for(int i=0;i<m;i++){\n        for(int j=0;j<3;j++)cin >> edit[i][j];\n        delta[edit[i][0]-1]+=edit[i][2];\n        edit[i][1]==n ? 1 : delta[edit[i][1]]-=edit[i][2];\n    }\n    for(int i=0;i<q;i++){\n        cin >> query[i];\n    }\n    for(int i=1,tmp=0;i<=n && tmp<q;i<n?i++:1){\n        if(i!=n)delta[i]+=delta[i-1];\n        if(query[tmp]>=i || i==n){\n            cout << delta[query[tmp]-1] << endl;\n            tmp++;\n        }\n    }\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-11-04-1516-order.cpp",
+      "path": "problems/course/020-difference-range-add/attempts/attempt-2026-11-04-1516-order.cpp",
+      "size": 785,
+      "code": "#include <iostream>\n#include <vector>\n\n#define ll long long\nusing namespace std;\n\nint main(){\n    int n,m,q;\n    cin >> n >> m >> q;\n    vector<ll int> a(n),query(q),delta(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n        delta[i]=a[i];\n        i==0?1:delta[i]-=a[i-1];\n    }vector<vector<ll int> > edit(m,vector<ll int>(3));\n    for(int i=0;i<m;i++){\n        for(int j=0;j<3;j++)cin >> edit[i][j];\n        delta[edit[i][0]-1]+=edit[i][2];\n        edit[i][1]==n ? 1 : delta[edit[i][1]]-=edit[i][2];\n    }\n    for(int i=0;i<q;i++){\n        cin >> query[i];\n    }\n    for(int i=1,tmp=0;i<=n && tmp<q;i<n?i++:1){\n        if(i!=n)delta[i]+=delta[i-1];\n        if(query[tmp]<=i){\n            cout << delta[query[tmp]-1] << endl;\n            tmp++;\n        }\n    }\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-11-05-0841.cpp",
+      "path": "problems/course/026-complete-knapsack/attempts/attempt-2026-11-05-0841.cpp",
+      "size": 435,
+      "code": "\n\n#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint main(){\n    int n,w;\n    cin >> n >> w;\n    vector<int> weight(n),value(n),dp(w+1);\n    for(int i=0;i<n;dp[i++]=0)cin >> weight[i] >> value[i];\n    for(int i=1;i<=w;i++){\n        for(int j=0;j<n;j++)\n            if(i-weight[j]>=0)\n                dp[i]=dp[i]>(dp[i-weight[j]]+value[j])?dp[i]:dp[i-weight[j]]+value[j];\n    }\n    cout << dp[w] << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-07-1540.cpp",
+      "path": "problems/course/025-zero-one-knapsack/attempts/attempt-2026-11-07-1540.cpp",
+      "size": 973,
+      "code": "#include <iostream>\n#include <vector>\n#define ll long long\nusing namespace std;\ntypedef vector<vector<ll int> > mapp;\n\nint main(){\n    int n,bp;\n    cin >> n >> bp;\n    mapp items(n,vector<ll int>(2));\n    mapp dp_1(n+1,vector<ll int>(bp+1));\n    vector<ll int> dp_2(bp+1);\n    for(int i=0;i<n;i++){\n        for(int j=0;j<2;j++)cin >> items[i][j];\n    }\n    for(int i=1;i<=n;i++){\n        for(int j=0;j<=bp;j++){\n            if(j-items[i-1][0]>=0){\n                dp_1[i][j]=dp_1[i-1][j-items[i-1][0]]+items[i-1][1]>dp_1[i-1][j]?dp_1[i-1][j-items[i-1][0]]+items[i-1][1]:dp_1[i-1][j];\n            }else {\n                dp_1[i][j]=dp_1[i-1][j];\n            }\n        }\n    }cout << dp_1[n][bp] << endl;\n    for(int i=0;i<n;i++){\n        for(int j=bp;j>=0;j--){\n            if(j-items[i][0]>=0){\n                dp_2[j]=dp_2[j-items[i][0]]+items[i][1]>dp_2[j]?dp_2[j-items[i][0]]+items[i][1]:dp_2[j];\n            }\n        }\n    }cout << dp_2[bp] << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-07-1803-recovered.cpp",
+      "path": "problems/course/027-bracket-expression-check/attempts/attempt-2026-11-07-1803-recovered.cpp",
+      "size": 611,
+      "code": "#include <iostream>\n#include <vector>\n#include <stack>\n\nusing namespace std;\n\nint main(){\n    int n;\n    bool istrue=1;\n    cin >> n;\n    stack<char> array;\n    for(int i=0;i<n;i++){\n        char tmp;\n        cin >> tmp;\n        if(tmp=='(' || tmp=='[' || tmp=='{'){\n            array.push(tmp);\n        }\n        else if((tmp==')' && array.top()=='(') \n        || (array.top()=='{' && tmp=='}')\n         || (tmp==']' && array.top()=='[')){\n            array.pop();\n         }else {\n            istrue=0;\n         }\n    }\n    if(istrue==1)cout << \"YES\" << endl;\n    else cout << \"NO\" << endl;\n\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-11-07-1803.cpp",
+      "path": "problems/course/027-bracket-expression-check/attempt/attempt-2026-11-07-1803.cpp",
+      "size": 873,
+      "code": "#include <iostream>\n#include <vector>\n#include <stack>\n\nusing namespace std;\n\nint main(){\n    int n;\n    bool istrue=1;\n    cin >> n;\n    stack<char> array;\n    for(int i=0;i<n;i++){\n        char tmp;\n        cin >> tmp;\n        if(tmp=='(' || tmp=='[' || tmp=='{'){\n            array.push(tmp);\n            continue;\n        }\n        else if(array.empty())istrue=0;\n        if(istrue==1){\n            if((tmp==')' && array.top()=='(') \n            || (array.top()=='{' && tmp=='}')\n            || (tmp==']' && array.top()=='[')){\n                array.pop();\n            }else {\n                istrue=0;\n            }\n        }\n    }\n    if(!array.empty())istrue=0;\n    if(istrue==1)cout << \"YES\" << endl;\n    else cout << \"NO\" << endl;\n\n\n    return 0;\n}\n\nbool isprime(int x){\n    for(int i=2;i<x;i++){\n        if(x%i==0)continue;\n        else return 1;\n    }return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-07-1829.cpp",
+      "path": "problems/course/027-bracket-expression-check/attempts/attempt-2026-11-07-1829.cpp",
+      "size": 703,
+      "code": "#include <iostream>\n#include <vector>\n#include <stack>\n\nusing namespace std;\n\nint main(){\n    int n;\n    bool istrue=1;\n    cin >> n;\n    stack<char> array;\n    for(int i=0;i<n;i++){\n        char tmp;\n        cin >> tmp;\n        if(tmp=='(' || tmp=='[' || tmp=='{'){\n            array.push(tmp);\n        }\n        else if(array.empty())istrue=0;\n        if(istrue==1){\n            if((tmp==')' && array.top()=='(') \n            || (array.top()=='{' && tmp=='}')\n            || (tmp==']' && array.top()=='[')){\n                array.pop();\n            }else {\n                istrue=0;\n            }\n        }\n    }\n    if(istrue==1)cout << \"YES\" << endl;\n    else cout << \"NO\" << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-07-1832.cpp",
+      "path": "problems/course/027-bracket-expression-check/attempts/attempt-2026-11-07-1832.cpp",
+      "size": 725,
+      "code": "#include <iostream>\n#include <vector>\n#include <stack>\n\nusing namespace std;\n\nint main(){\n    int n;\n    bool istrue=1;\n    cin >> n;\n    stack<char> array;\n    for(int i=0;i<n;i++){\n        char tmp;\n        cin >> tmp;\n        if(tmp=='(' || tmp=='[' || tmp=='{'){\n            array.push(tmp);\n            continue;\n        }\n        else if(array.empty())istrue=0;\n        if(istrue==1){\n            if((tmp==')' && array.top()=='(') \n            || (array.top()=='{' && tmp=='}')\n            || (tmp==']' && array.top()=='[')){\n                array.pop();\n            }else {\n                istrue=0;\n            }\n        }\n    }\n    if(istrue==1)cout << \"YES\" << endl;\n    else cout << \"NO\" << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-09-1728.cpp",
+      "path": "problems/course/028-round-robin-completion/attempts/attempt-2026-11-09-1728.cpp",
+      "size": 896,
+      "code": "#include <iostream>\n#include <vector>\n#include <queue>\n\nusing namespace std;\nstruct node{\n    int proc,num;\n};\n\nint main(){\n    int n;\n    cin >> n;\n    queue<node> process;\n    queue<int> ans;\n    if(n==0){\n        cout << \"EMPTY\" << endl;\n        return 0;\n    }\n    for(int i=0;i<n;i++){\n        node a;\n        cin >> a.proc;a.num=i+1;\n        process.push(a);\n    }\n    while(!process.empty()){\n        if(process.front().proc-1==0){\n            ans.push(process.front().num);\n            process.pop();\n            continue;\n        }else {\n            process.front().proc--;\n            process.push(process.front());\n            process.pop();\n        }\n    }\n    for(int i=0;i<n;i++){\n        cout << ans.front() << \" \";\n        ans.pop();\n    }cout << endl;\n    \n\n\n    return 0;\n}\n\n//1->empty 设计边界\n//4 1 3 2 4->1 2 3 4 测试正常条件\n//3 10 10 10 10->1 2 3 4测试全相等"
+    },
+    {
+      "name": "attempt-2026-11-09-1826.cpp",
+      "path": "problems/course/029-dynamic-maximum/attempts/attempt-2026-11-09-1826.cpp",
+      "size": 1552,
+      "code": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <optional>\ntypedef long long int ll;\nusing namespace std;\n\n\nbool istrue(const int&a,const int&b){\n    return a<b;\n}\n\nvoid output_func(vector<ll>& array){\n    if(array.size()!=0)cout << array.back() << endl;\n    else cout << \"EMPTY\" << endl;\n    return ;\n}\n\nint main(){\n    queue<int> buffer;\n    vector<ll> array;\n    int q;\n    cin >> q;\n    for(int i=0;i<q;i++){\n        char letter;\n        cin >> letter;\n        switch(letter){\n            case 'A':\n                ll tmp;\n                cin >> tmp;\n                array.push_back(tmp);\n                break;\n            case 'R':\n                buffer.push(1);\n                break;\n            case 'Q':\n                if(buffer.size()!=0)buffer.push(0);\n                else buffer.push(2);\n                break;\n            default:\n                return 1;\n        }\n    }\n    int tmp=static_cast<int>(buffer.size());\n    sort(array.begin(),array.end(),istrue);\n    for(int i=0;i<tmp;i++){\n        if(buffer.front()==2){\n            cout << \"EMPTY\" << endl;\n            buffer.pop();\n            continue;\n        }\n        if(buffer.front()==1){\n            if(array.size()!=0)array.pop_back();\n            buffer.pop();\n        }else {\n            output_func(array);\n            buffer.pop();\n        }\n    }\n\n    return 0;\n}\n//十分丑陋\n//3 A 1 R Q ->EMPTY 测试各项功能正常\n//2 R Q -> EMPTY 测试空数组问题\n//3 A -1000000000 Q Q ->-1000000000 -1000000000 测试数据边界\n//19:33-18:26=0:53用时"
+    },
+    {
+      "name": "attempt-2026-11-12-1029.cpp",
+      "path": "problems/online-judges/luogu/P1162-color/attempts/attempt-2026-11-12-1029.cpp",
+      "size": 1456,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <queue>\n\nusing namespace std;\ntypedef unsigned short int usi;\ntypedef vector<vector<usi> > mapp;\ntypedef vector<vector<bool> > visited;\nusi n;\nstruct node{\n    usi x,y;\n};\nqueue<node> handle;\nvoid bfs(mapp &squaure, visited &maps_){\n    if(n==1){\n        return ;\n    }else {\n        while(!handle.empty()){\n            short int dx[4]={1,-1,0,0},dy[4]={0,0,1,-1};\n            node cur;\n            cur=handle.front();\n            handle.pop();\n            for(int i=0;i<4;i++){\n                int nx=cur.x+dx[i],ny=cur.y+dy[i];\n                if(nx<0 || ny<0 || nx>n+1 || ny>n+1)continue;\n                if(squaure[nx][ny]==1 || maps_[nx][ny]==1)continue;\n                maps_[nx][ny]=1;\n                node tmp;\n                tmp.x=nx;tmp.y=ny;\n                handle.push(tmp);\n            }\n        }\n    }\n}\n\nint main(){\n    cin >> n;\n    mapp squaure(n+2,vector<usi>(n+2));\n    visited maps_(n+2,vector<bool>(n+2));\n    for(usi i=1;i<=n;i++){\n        for(usi j=1;j<=n;j++){\n            cin >> squaure[i][j];\n            maps_[i][j]=0;\n        }\n    }\n    node tmp;\n    tmp.x=0;tmp.y=0;\n    handle.push(tmp);    \n    bfs(squaure,maps_);\n    for(usi i=1;i<=n;i++){\n        for(usi j=1;j<=n;j++){\n            if(maps_[i][j]==0 && squaure[i][j]==0){\n                cout << \"2\" << \" \";\n            }else cout << squaure[i][j] << \" \";\n        }cout << endl;\n    }\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-12-1033.cpp",
+      "path": "problems/online-judges/luogu/P1162-color/attempts/attempt-2026-11-12-1033.cpp",
+      "size": 1778,
+      "code": "#include <iostream>\n#include <vector>\n#include <queue>\n\nusing namespace std;\ntypedef vector<vector<bool> > maps;\nqueue<pair<int,int> > settle; int n;\nvoid bfs(const maps& square,maps& visited){\n    if(n==1)return ;\n    else {\n        while(!settle.empty()){\n            int dx[4]={1,-1,-0,0},dy[4]={0,0,1,-1};\n            auto cur=settle.front();\n            settle.pop();\n            for(int i=0;i<4;i++){\n                int nx=cur.first+dx[i],ny=cur.second+dy[i];\n                if(nx<0||ny<0||nx>=n||ny>=n)continue;\n                if(square[nx][ny]==1||visited[nx][ny]==1)continue;\n                visited[nx][ny]=1;\n                settle.push(make_pair(nx,ny));\n            }\n        } \n    }\n    return ;\n}\n\nint main(){\n    cin >> n;\n    maps square(n,vector<bool>(n));\n    maps visited(n,vector<bool>(n));\n    for(int i=0;i<n;i++){\n        for(int j=0;j<n;j++){\n            int tmp;\n            cin >> tmp;\n            if(tmp==1)square[i][j]=1;\n            else square[i][j]=0;\n            if((i!=0&&j==0)||(i==0&&j!=0))continue;\n            if(!square[0][j]){\n                settle.push(make_pair(0,j));\n            }else if(!square[i][0]){\n                settle.push(make_pair(i,0));\n            }\n        }\n    }\n    bfs(square,visited);\n    for(int i=0;i<n;i++){\n        for(int j=0;j<n;j++){\n            if(visited[i][j]==0 && square[i][j]==0){\n                cout << \"2\" << \" \";\n            }else cout << square[i][j] << \" \";\n        }cout << endl;\n    }\n\n\n    return 0;\n}\n//写了个函数不调用的若智来了。\n\n/*\n1.1\n1->1 测试边界条件\n\n2.3\n1 0 1\n0 1 0\n1 0 1\n-> \n1 0 1\n0 1 0\n1 0 1 测试四周条件是否正确\n\n3.5\n1 1 1 1 1\n1 0 0 0 1\n1 0 0 0 1\n1 0 0 0 1\n1 1 1 1 1\n->\n1 1 1 1 1\n1 2 2 2 1 \n1 2 2 2 1\n1 2 2 2 1\n1 1 1 1 1\n测试边界越界。\n*/"
+    },
+    {
+      "name": "attempt-2026-11-12-1113.cpp",
+      "path": "problems/online-judges/luogu/P1443-horse-traversal/P1443-horse/attempts/attempt-2026-11-12-1113.cpp",
+      "size": 1454,
+      "code": "#include <iostream>\n#include <vector>\n#include <queue>\n\nusing namespace std;\ntypedef vector<vector<int> > maps;\ntypedef vector<vector<bool> > visited;\nqueue<pair<int,int> > handle;\nint n,m,x,y;\nvoid bfs(maps &maps_,visited &flag){\n    if(n==1&&m==1){\n        cout << \"0\" << endl;\n        return ;\n    }else {\n        int dx[8]={2,1,2, 1,-2,-1,-2,-1},dy[8]={1,2,-1,-2,-1,-2,1,2};\n            \n        while(!handle.empty()){\n            pair<int,int> cur=handle.front();\n            handle.pop();\n            for(int i=0;i<8;i++){\n                int nx=cur.first+dx[i],ny=cur.second+dy[i];\n                if(nx<0||ny<0||nx>=n||ny>=m)continue;\n                if(flag[nx][ny])continue;\n                flag[nx][ny]=1;\n                maps_[nx][ny]=(maps_[cur.first][cur.second])+1;\n                handle.push(make_pair(nx,ny));\n            }\n        }\n    }\n}\n\n\nint main(){\n    cin >> n >> m >> x >> y;\n    maps maps_(n,vector<int>(m));\n    visited flag(n,vector<bool>(m));\n    for(int i=0;i<n;i++){\n        for(int j=0;j<m;j++){maps_[i][j]=0;flag[i][j]=0;}\n    }\n    handle.push(make_pair(x-1,y-1));\n    flag[x-1][y-1]=1;\n    bfs(maps_,flag);\n    bool trigger=0;\n    for(int i=0;i<n;i++){\n        for(int j=0;j<m;j++){\n            if(trigger==1 && maps_[i][j]==0)cout << \"-1\" << \" \";\n            else {\n                if(maps_[i][j]==0)trigger=1;\n                cout << maps_[i][j] << \" \";\n            }\n        }cout << endl;\n    }\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-13-1858.cpp",
+      "path": "problems/course/023-min-cost-stairs/attempts/attempt-2026-11-13-1858.cpp",
+      "size": 399,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\ntypedef long long ll;\nusing namespace std;\n\nint main(){\n    int n;\n    cin >> n;\n    vector<ll> cost(n),dp(n);\n    for(int i=0;i<n;i++){\n        cin >> cost[i];\n        if(i==0 || i==1)dp[i]=cost[i];\n        else {\n            dp[i]=((dp[i-1]>dp[i-2])?dp[i-2]:dp[i-1])+cost[i];\n        }\n    }\n    cout << dp[n-1] << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-13-1918-original.cpp",
+      "path": "problems/course/022-greedy-two-person-boats/attempts/attempt-2026-11-13-1918-original.cpp",
+      "size": 464,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\n\nint main(){\n    int n,w,left=0,right,ans=0;\n    cin >> n >> w;\n    right=n-1;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    while(left<=right){\n        if(a[left]+a[right]<=w){\n            ans++;\n            left++;right--;\n        }else {\n            right--;\n        }\n    }cout << ((n%2!=0 && (2*a[n/2]>=w))?ans+1:ans) << endl;\n\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2026-11-13-1918.cpp",
+      "path": "problems/course/022-greedy-two-person-boats/attempts/attempt-2026-11-13-1918.cpp",
+      "size": 543,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\nbool istrue(const int& a,const int& b){\n    return a<b;\n}\n\nint main(){\n    int n,w,left=0,right,ans=0;\n    cin >> n >> w;\n    right=n-1;\n    vector<int> a(n);\n\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    sort(a.begin(),a.end(),istrue);\n    while(left<=right){\n        if(a[left]+a[right]<=w){\n            ans++;\n            left++;right--;\n        }else {\n            ans++;\n            right--;\n        }\n    }cout << ans << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-14-2213.cpp",
+      "path": "problems/course/033-nonadjacent-maximum/attempts/attempt-2026-11-14-2213.cpp",
+      "size": 399,
+      "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint main(){\n    int n;\n    cin >> n;\n    vector<int> a(n),dp(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    if(n==0){\n        cout << 0 << endl;\n        return 0;\n    }dp[0]=a[0]>0?a[0]:0;\n    for(int i=1;i<n;i++){\n        dp[i]=dp[i-2]+a[i]>dp[i-1]?dp[i-2]+a[i]:dp[i-1];\n\n    }\n    cout << dp[n-1] << endl;\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-23-1757.cpp",
+      "path": "problems/contests/ccpc-round-jingzhou/formal/training/a_after/attempt-2026-11-23-1757.cpp",
+      "size": 908,
+      "code": "#include <cmath>\n#include <iostream>\n#include <vector>\n#include <algorithm>\n#define ll long long\n\nusing namespace std;\nint n,x_p,y_p,x_q,y_q;\nint dealing(vector<vector<ll int> > &a){\n    vector<ll int > specical,specical_2;\n    int dx_q=x_q-x_p,dy_q=y_q-y_p;\n    int tmp_down=0;\n    for(int i=0;i<n;i++){\n        int dx_a=a[i][0]-x_p,dy_a=a[i][1]-y_p;\n        if(dx_a*dy_q-dy_a*dx_q >= 0){\n            a[i][0]=2*x_p-a[i][0];\n            a[i][1]=2*y_p-a[i][1];\n            tmp_down++;\n            specical.push_back((dx_a*dy_q-dy_a*dx_q));\n        }\n    }sort(specical.begin(),specical.end());\n    \n    \n}\n\nint main(){\n    int T;\n    cin >> T;\n    for(int x_z=0;x_z<T;x_z++){\n        cin >> n;\n        vector<vector<ll int> > a(n,vector<ll int>(2));\n        cin >> x_p >> y_p >> x_q >> y_q;\n        for(int i=0;i<n;i++)cin >> a[i][0] >> a[i][1];\n        cout << dealing(a) << endl;   \n    }\n\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-26-1603.cpp",
+      "path": "problems/online-judges/ccpc-jingzhou-l/attempts/attempt-2026-11-26-1603.cpp",
+      "size": 763,
+      "code": "#include <iostream>\n#include <vector>\n#define ll long long\nusing namespace std;\n\n\nint main(){\n    ll int T;\n    cin >> T;\n    vector<ll> ans(T);\n    for(ll int i=0;i<T;i++){\n       ll int x,b,d,k=1;\n       vector<ll> dp;\n       cin >> x >> b >> d;\n       dp.push_back(b);\n       if(b>=x)ans[i]=0;\n       else do {\n            dp.push_back(0);\n            for(ll int j=0;j<=k/2;j++){\n                ll A=dp[j]>dp[k-j-1]?dp[k-j-1]:dp[j];\n                ll B=dp[j]<=dp[k-j-1]?dp[k-j-1]:dp[j];\n                ll tmp=(A+(B-A<=d?B:A+d));\n                dp[k]=dp[k]>tmp?dp[k]:tmp;\n            }\n       }while(dp[k++]<x);\n       ans[i]=--k;\n    //    cout << ans[i] << endl;\n    }\n    for(ll int i=0;i<T;i++){\n        cout << ans[i] << endl;\n    }\n\n\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2026-11-26-1735.cpp",
+      "path": "problems/online-judges/ccpc-jingzhou-l/attempts/attempt-2026-11-26-1735.cpp",
+      "size": 910,
+      "code": "#include <iostream>\n#include <vector>\n#define ll long long \nusing namespace std;\nll calc(const ll &k,const ll &b,const ll &d){\n    ll p=1;\n    while(p*2<=k){p*=2;}\n    p/=2;\n    return p*b+(k-p)*(b>d?d:b);\n}\n\nint main(){\n    ll int T;\n    cin >> T;\n    vector<ll> ans(T);\n    for(ll int i=0;i<T;i++){\n        ll int x,b,d;\n        cin >> x >> b >> d;\n        ans[i]=0;\n        if(x<=b){continue;}\n        ll left=1,right=x;\n        while(left<right-1){\n            ll mid=(left+right)/2;\n            ll tmp=calc(mid,b,d);\n            if(tmp==x){ans[i]=mid;break;}\n            if(tmp>x){\n                right=mid-1;\n            }if(tmp<x){\n                left=mid+1;\n            }\n        }ans[i]=left-1;\n    }\n    for(int i=0;i<T;i++){\n        cout << ans[i] << endl;\n    }\n\n\n    return 0;\n}\n\n//2\n//10 11 2 -> 0 x<=b\n//4 2 3 -> 1 x>b\n//最坏是x-1刀，就是有x的长度母棍却要求1子棍的情况。\n"
+    },
+    {
+      "name": "attempt-2026-12-02-1710.cpp",
+      "path": "problems/course/030-stream-kth-largest/attempt-2026-12-02-1710.cpp",
+      "size": 584,
+      "code": "#include <iostream>\n#include <vector>\n#include <queue>\n\nusing namespace std;\ntypedef priority_queue<int,vector<int>,greater<int> > pq_;\n\nint main(){\n    int n,k;\n    cin >> n >> k;\n    priority_queue<int,vector<int>,greater<int> > pq;\n    // queue<int> ans;\n    for(int i=0;i<n;i++){\n        int tmp;\n        cin >> tmp;\n        pq.push(tmp);\n        if((int)pq.size()==k+1)pq.pop();\n        if((int)pq.size()==k){\n            // ans.push(pq.top());\n            cout << pq.top() << endl;\n            \n        }else {\n            cout << \"NA\" << endl;\n        }\n    }\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-2d-2026-11-07-1358-original.cpp",
+      "path": "problems/course/026-complete-knapsack/attempts/attempt-2d-2026-11-07-1358-original.cpp",
+      "size": 795,
+      "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n#define ll long long\ntypedef vector<vector<int> > mapp;\n\nint main(){\n    ll int n,backpack;\n    cin >> n >> backpack;\n    mapp dp(n+1,vector<int>(backpack+1));\n    mapp items(n,vector<int>(2));\n    for(int i=0;i<n;i++){\n        for(int j=0;j<2;j++){\n            cin >> items[i][j];\n        }\n    }\n    for(int i=1;i<=n;i++){\n        for(int j=0;j<=backpack;j++){\n            if(j-items[i-1][0]>=0){\n                dp[i][j]=(dp[i][j-items[i-1][0]]+items[i-1][1] > dp[i-1][j]) ? dp[i][j-items[i-1][0]]+items[i-1][1] : dp[i-1][j];\n                dp[i][j]=dp[i][j]>dp[i-1][j-items[i-1][0]]+items[i-1][1]?dp[i][j]:dp[i-1][j-items[i-1][0]]+items[i-1][1];\n            }\n        }\n    }\n    cout << dp[n][backpack] << endl;\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-2d-2026-11-07-1358.cpp",
+      "path": "problems/course/026-complete-knapsack/attempts/attempt-2d-2026-11-07-1358.cpp",
+      "size": 804,
+      "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n#define ll long long\ntypedef vector<vector<ll int> > mapp;\n\nint main(){\n    ll int n,backpack;\n    cin >> n >> backpack;\n    mapp dp(n+1,vector<ll int>(backpack+1));\n    mapp items(n,vector<ll int>(2));\n    for(int i=0;i<n;i++){\n        for(int j=0;j<2;j++){\n            cin >> items[i][j];\n        }\n    }\n    for(int i=1;i<=n;i++){\n        for(int j=0;j<=backpack;j++){\n            if(j-items[i-1][0]>=0){\n                dp[i][j]=(dp[i][j-items[i-1][0]]+items[i-1][1] > dp[i-1][j]) ? dp[i][j-items[i-1][0]]+items[i-1][1] : dp[i-1][j];\n                dp[i][j]=dp[i][j]>dp[i-1][j-items[i-1][0]]+items[i-1][1]?dp[i][j]:dp[i-1][j-items[i-1][0]]+items[i-1][1];\n            }\n        }\n    }\n    cout << dp[n][backpack] << endl;\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt-L-无尽咔咔-Easy.cpp",
+      "path": "problems/contests/nowcoder-141092/attempt-L-无尽咔咔-Easy.cpp",
+      "size": 730,
+      "code": "#include <iostream>\n#include <vector>\n#include <cmath>\n\nusing namespace std;\n\n#define ll long long \n\nint main(){\n    ll int x,y,tmp=0,ans=0;\n    cin >> x >> y;\n    ll int sqrt_delta=sqrt(pow((2*y-1),2)+8*x);\n    ll int min_n=((2*y-1-sqrt_delta))>=0?((2*y-1-sqrt_delta)):0;min_n/=2;\n    ll int max_n=2*y-1+sqrt_delta;max_n/=2;\n    if(max_n<=min_n){\n        ans=0;\n    }else {\n        for(ll int i=1;tmp<=i;i++){\n            flag:\n            if(((i*(i+1))/2)<x+tmp*y){\n                ans=(i-tmp)>ans?i-tmp:ans;\n                continue;\n            }else {\n                if(tmp++>i){\n                    break;\n                }\n                goto flag;\n            }\n        }\n    }\n    cout << ans+1 << endl;\n    return 0;\n}"
+    },
+    {
+      "name": "attempt-L-Easy-2026-11-05-1150.cpp",
+      "path": "problems/contests/nowcoder-141092/attempts/attempt-L-Easy-2026-11-05-1150.cpp",
+      "size": 716,
+      "code": "#include <iostream>\n#include <vector>\n#include <cmath>\n\nusing namespace std;\n\n#define ll long long \n\nint main(){\n    int x,y,tmp=0,ans=0;\n    cin >> x >> y;\n    int sqrt_delta=sqrt(pow((2*y-1),2)+8*x);\n    int min_n=((2*y-1-sqrt_delta))>=0?((2*y-1-sqrt_delta)):0;min_n/=2;\n    int max_n=2*y-1+sqrt_delta;max_n/=2;\n    if(max_n<=min_n){\n        ans=0;\n    }else {\n        for(int i=1;tmp<=i;i++){\n            flag:\n            if(((i*(i+1))/2)<x+tmp*y){\n                ans=(i-tmp)>ans?i-tmp:ans;\n                continue;\n            }else {\n                if(tmp++>i){\n                    break;\n                }\n                goto flag;\n            }\n        }\n    }\n    cout << ans+1 << endl;\n    return 0;\n}\n"
+    },
+    {
       "name": "attempt-segfault.cpp",
       "path": "problems/course/010-bfs-maze/attempt-segfault.cpp",
       "size": 1494,
       "code": "#include <iostream>\n#include <vector>\n#include <queue>\nusing namespace std;\nint a,b;\n\n\nstruct bucket{\n    int x,y,dist;\n};queue<bucket> s;\nbucket bfs(int a,int b,char *m,bool *visited){\n    int dx[4]={1,-1,0,0},dy[4]={0,0,-1,1};\n    bucket cur;\n    cur.x=0;cur.y=0;cur.dist=0;\n    s.push(cur);\n    while(!s.empty()){\n        cur = s.front();\n        for(int i=0;i<4;i++){\n            if(cur.x+dx[i]<0 || cur.y+dy[i]<0)continue;\n            if(visited[cur.x+dx[i]][cur.y+dy[i]]!=1){\n                if(m[cur.x+dx[i]][cur.y+dy[i]]!='#'){\n                        if(cur.x+dx[i]==a-1 && cur.y+dy[i]==b-1){\n                            cur.x+=dx[i];cur.y+=dy[i];\n                            cur.dist++;\n                            return cur;\n                        }else {\n                            bucket tmp;\n                            tmp.x=cur.x+dx[i];tmp.y=cur.y+dy[i];\n                            visited[tmp.x][tmp.y]=1;\n                            tmp.dist=cur.dist++;\n                            s.push(tmp);\n                        }\n                }else continue;\n            }else continue;\n        }\n    }\n}\n\nint main(){\n    cin >> a >> b;\n    vector<vector<char> > m(a,vector<char>(b));\n    vector<vector<bool> > visited(a,vector<bool>(b,0));\n    for(int i=0;i<a;i++){\n        for(int j=0;j<b;j++){\n            cin >> m[i][j];\n        }\n    }\n    bucket ans;\n    ans=bfs(a,b,&m,&visited);\n    cout << ans.dist << endl;\n    return 0;\n}\n/*\n输入\n3 4\n..#.\n....\n#...\n\n输出：\n5\n\n*/"
+    },
+    {
+      "name": "attempt.cpp",
+      "path": "problems/contests/ccpc-round-jingzhou/warm-up/attempt.cpp",
+      "size": 340,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\n\nint main(){\n  int n;\n  double tmp=0;\n  cin >> n;\n \tvector<int> a(n);\n  for(int i=0;i<n;i++){cin >> a[i];tmp+=a[i];}\n  sort(a.begin(),a.end());\n  cout << \"Max=\" << a[n-1] << endl;\n  cout << \"Min=\" << a[0] << endl;\n  printf(\"%.2f\\n\",tmp/n);\n  \n  \n  return 0;\n}"
     },
     {
       "name": "attempt.cpp",
@@ -293,6 +677,18 @@
     },
     {
       "name": "attempt.cpp",
+      "path": "problems/course/019-sliding-window-min-length/attempt.cpp",
+      "size": 544,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\n\nint main(){\n    int n,q,left=0,right=0,ans=0,sum=0;\n    cin >> n >> q;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    bool count=0;\n    for(int i=0;i<n;i++){\n        sum+=a[right++];\n        while((sum>=q) && (left<=right)){\n            if(count==false)ans=right-left;\n            (ans>=(right-left))?(ans=right-left):1;\n            sum-=a[left++];\n            count=true;\n        }\n    }cout << ans << endl;\n    \n\n    return 0;\n}"
+    },
+    {
+      "name": "attempt.cpp",
+      "path": "problems/online-judges/ccpc-jingzhou-l/attempt.cpp",
+      "size": 922,
+      "code": "// 赛场作答（CCPC 荆州站正式赛，打印稿 00001145，14:01:45 打印）\n// 原样保留，订正与参考实现另存 solutions/。\n#include <iostream>\n#include <vector>\n\nusing namespace std;\nint js(double x, double b, double d){\n    if(x/2-d/2<=b){\n        double tmp=b-x/2;\n        if(x/2+tmp<=b){\n            return 1;\n        }else {\n            double r_tmp=x/2+d/2;\n            return js(r_tmp,b,d)+1;\n        }\n    }else {\n        double f_1=x/2-d/2;\n        double f_2=x/2+d/2;\n        return js(f_1,b,d)+js(f_2,b,d);\n    }\n}\n\nint main(){\n    // ios::sync_with_stdio(false); cin.tie(NULL);\n    freopen(\"in.txt\",\"r\",stdin);\n    int T;\n    cin >> T;\n    double x,b,d;\n    vector<int> ans(T);\n    for(int i=0;i<T;i++){\n        cin >> x >> b >> d;\n        if(x<=b){\n            ans[i]=0;\n        }else ans[i]=js(x,b,d);\n    }\n    for(int i=0;i<T;i++){\n        cout << ans[i] << endl;\n    }\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempt.cpp",
       "path": "problems/online-judges/luogu/P1068-score/attempt.cpp",
       "size": 793,
       "code": "#include <iostream>\n#include <algorithm>\n#include <vector>\nusing namespace std;\nstruct comp{\n    unsigned short int num,score;\n};\nbool istrue1(const comp& a,const comp& b){\n    if(a.score == b.score){\n        return a.num < b.num;\n    }else return a.score > b.score;\n}\nint main(){\n    int tmp,n,enroll;\n    cin >> n >> enroll;\n    vector<comp> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i].num >> a[i].score;\n    }\n    if(enroll%2!=0){\n        tmp=(enroll-1)/2+enroll;\n    }else tmp=enroll*1.5;\n    sort(a.begin(),a.end(),istrue1);\n    for(int i=tmp;i<n;i++){\n        if(a[tmp-1].score == a[i].score)tmp++;\n        else break;\n    }\n    cout << a[tmp-1].score << \" \" << tmp << endl;\n    for(int i=0;i<tmp;i++){\n        cout << a[i].num << \" \" << a[i].score << endl;\n    }\n    return 0;\n}"
@@ -334,6 +730,36 @@
       "code": "#include <iostream>\n#include <string>\nusing namespace std;\nint main(){\n    string a;\n    int sum=0;\n    getline(cin,a);\n    for(int i=0;i<(static_cast<int>(a.size()));i++){\n        if(a[i]!=' ')sum++;\n    }\n    cout << sum << endl;\n    return 0;\n}"
     },
     {
+      "name": "attempts-1-2230.cpp",
+      "path": "problems/contests/cf-round-1134-2026-11-12-2235/attempts/attempts-1-2230.cpp",
+      "size": 1345,
+      "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\ntypedef vector<vector<int> > piles; \n\nint main(){\n    int n;\n    cin >> n;\n    piles a(n,vector<int>(3));\n    vector<int> ans(n);\n    for(int i=0;i<n;i++){\n        for(int j=0;j<3;j++)cin >> a[i][j];\n        if(a[i][0]!=a[i][1] && a[i][0]!=a[i][2] && a[i][1]!=a[i][2]){\n            int tmp=a[i][0]+a[i][1]+a[i][2];\n            if(tmp%3!=0){\n                ans[i]=0;\n                continue;\n            }tmp/=3;\n            for(int k=0;k<3;k++){\n                if(tmp==a[i][k]){\n                    a[i][k]=0;\n                    int ttmp=0;\n                    for(int sp=0;sp<3;sp++){\n                        if(a[i][sp] && !ttmp){\n                            ttmp=a[i][sp];\n                            // cout << \"ttmp is valued.\" << endl;\n                            continue;\n                        }\n                        if((ttmp && a[i][sp]) && (ttmp-a[i][sp]==2 || ttmp-a[i][sp]==-2)){\n                            ans[i]=1;\n                            goto flag;\n                        }\n                    }ans[i]=0;\n                    goto flag;\n                }\n            }\n            flag:\n        }else {ans[i]=0;}\n    }\n    for(int i=0;i<n;i++){\n        if(ans[i]==1)std::cout << \"YES\" << endl;\n        else std::cout << \"NO\" << endl;\n    }\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempts-2-2313.cpp",
+      "path": "problems/contests/cf-round-1134-2026-11-12-2235/attempts/attempts-2-2313.cpp",
+      "size": 667,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\n\n\nint main(){\n    int t;\n    cin >> t;\n    vector<int> ans(t);\n    \n    for(int i=0;i<t;i++){\n        int n;\n        cin >> n;\n        string s;\n        cin >> s;\n        bool pen=1;\n        ans[i]=0;\n        for(int j=0;j<s.size();j++){\n            if(s[j]=='B'/*B->0 */){\n                if(pen==1){\n                    ans[i]++;\n                }else pen=1;\n            }if(s[j]=='R'){\n                if(pen==0){\n                    ans[i]++;\n                }else pen=0;\n            }\n        }\n    }\n    for(int i=0;i<t;i++){\n        cout << ans[i] << endl;\n    }\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempts-2026-11-11-2232.cpp",
+      "path": "problems/online-judges/luogu/P1873-tree-cut/attempts/attempts-2026-11-11-2232.cpp",
+      "size": 593,
+      "code": "#include <iostream>\n#include <vector>\n#define ll long long\nusing namespace std;\nbool istrue(const ll int&a,const ll int &b){\n    return a>b;\n}\n\nint main(){\n    ll int n,m,max=0,tmp=0,less=0;\n    cin >> n >> m;\n    vector<ll int> a(n);\n    for(ll int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    sort(a.begin(),a.end(),istrue);\n    for(ll int i=0;i<n;i++){\n        if(i==0){\n            max=a[i]-m;\n            continue;\n        }else if(max<a[i]){\n            tmp=a[i]-max+less;\n            max+=tmp/(i+1);\n            less=tmp%(i+1);\n        }\n    }\n    cout << max << endl;\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "attempts-2026-11-14-2245.cpp",
+      "path": "problems/contests/cf-round-1134-2026-11-12-2235/attempts/attempts-2026-11-14-2245.cpp",
+      "size": 785,
+      "code": "#include <iostream>\n#include <vector>\n#include <queue>\n\nusing namespace std;\nbool istrue(const int &a,const int &b){\n    return a < b;\n}\nvoid shelf_cnt(vector<int> &a){\n    sort(a.begin(),a.end(),istrue);\n    queue<int> tmp;\n    int cnt=0;\n    for(int i=2;i<(int)a.size();i++){\n        if(a[i]>a[i-2]){\n            cnt++;\n        }\n    }cout << cnt << endl;\n    for(int i=1;i<(int)a.size();i+=2){\n       cout << a[i]<< \" \";\n    }\n    for(int i=(int)a.size()-((int)a.size()%2);i>=1;i-=2){\n        cout << a[i] << \" \";\n    }cout << endl;\n    return ;\n}\n\n\nint main(){\n    int t;\n    cin >> t;\n    for(int k=0;k<t;k++){\n        int n;\n        cin >> n;\n        vector<int> a(n);\n        for(int i=0;i<n;i++){\n            cin >> a[i];\n        }\n        shelf_cnt(a);\n    }\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "attempts-3-1131.cpp",
+      "path": "problems/contests/cf-round-1134-2026-11-12-2235/attempts/attempts-3-1131.cpp",
+      "size": 2442,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\n\nbool istrue(const int& a, const int& b) {\n    return a < b;\n}\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    int t;\n    cin >> t;\n    vector<int> ans(t);\n    vector<vector<int>> ans_array(t);\n\n    for (int i = 0; i < t; i++) {\n        int n;\n        cin >> n;\n        vector<int> h(n);\n        vector<bool> visited(n, false);\n        for (int j = 0; j < n; j++) {\n            cin >> h[j];\n        }\n        sort(h.begin(), h.end(), istrue);\n\n        int left = 0, right = n - 1, l_p = 0, r_p = 1;\n        ans_array[i].resize(n);\n\n        while (left <= right && (max(l_p, r_p) < n)) {\n            if (left == 0 || ans_array[i][left - 1] != h[l_p]) {\n                visited[l_p] = true;\n                ans_array[i][left++] = h[l_p];\n            }\n            l_p = max(l_p, r_p) + 1;\n\n            if (left > right || r_p >= n) break;\n\n            if (right == n - 1 || ans_array[i][right + 1] != h[r_p]) {\n                visited[r_p] = true; \n                ans_array[i][right--] = h[r_p];\n            }\n            r_p = max(l_p, r_p) + 1;\n        }\n\n        ans[i] = left + (n - 1 - right);\n\n        if (left <= right) {\n            int max_rem = -1;\n            for (int ttmp = n - 1; ttmp >= 0; ttmp--) {\n                if (!visited[ttmp]) {\n                    max_rem = h[ttmp];\n                    break;\n                }\n            }\n\n            if (left == 0 || max_rem > ans_array[i][left - 1]) {\n                ans[i]++;\n                for (int k = left, ttmp = n - 1; k <= right; k++) {\n                    while (visited[ttmp]) ttmp--;\n                    visited[ttmp] = true;\n                    ans_array[i][k] = h[ttmp];\n                }\n            } else {\n                if (right == n - 1 || max_rem > ans_array[i][right + 1]) {\n                    ans[i]++;\n                }\n                for (int k = right, ttmp = n - 1; k >= left; k--) {\n                    while (visited[ttmp]) ttmp--;\n                    visited[ttmp] = true;\n                    ans_array[i][k] = h[ttmp];\n                }\n            }\n        }\n    }\n\n    for (int i = 0; i < t; i++) {\n        cout << ans[i] << \"\\n\";\n        for (int j = 0; j < (int)ans_array[i].size(); j++) {\n            cout << ans_array[i][j] << (j + 1 == (int)ans_array[i].size() ? \"\" : \" \");\n        }\n        cout << \"\\n\";\n    }\n\n    return 0;\n}"
+    },
+    {
       "name": "bfs_atri.cpp",
       "path": "problems/course/000-initial-diagnostic/bfs_atri.cpp",
       "size": 2557,
@@ -352,10 +778,22 @@
       "code": "#include <iostream>\nusing namespace std;\nbool a[10000][10000];\nint x=0,y=0;\nint js(int nx,int ny,int step){\n    step++;\n    js(nx+1,ny,step);\n    js(nx-1,ny,step);\n    js(nx,ny+1,step);\n    js(nx,ny-1,step);\n    if(nx-1 <= 0 || ny-1 <=0)return 0;\n    if(nx == x && ny == y)return step;\n}\nint main(){\n    cin >> x >> y;\n    for(int i=0;i<x;i++){\n        for(int j=0;j<y;j++){\n            cin >> a[i][j];\n        }\n    }\n    cout << js(0,0,1) << endl;    \n    getchar();\n    return 0;\n}"
     },
     {
+      "name": "brute.cpp",
+      "path": "problems/course/016-binary-search/variants/2026-10-27-first-at-least/tests/brute.cpp",
+      "size": 533,
+      "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main(){\n    int n,t;\n    cin >> n >> t;\n    vector<int> a(n),q(t),ans(t);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    for(int i=0;i<t;i++){\n        cin >> q[i];\n        for(int j=0;j<n;j++){\n            if(a[j]>=q[i]){\n                ans[i]=j+1;\n                goto flag;\n            }else {\n                continue;\n            }\n        }ans[i]=-1;\n        flag:\n    ;}\n    for(int i=0;i<t;i++){\n        cout << ans[i] << endl;\n    }\n\n\n    return 0;\n}"
+    },
+    {
       "name": "check.cpp",
       "path": ".build/sort-transfer-2026-10-14/check.cpp",
       "size": 1334,
       "code": "#define main student_main\n#include \"/Users/relics/algorithm-practice/problems/P1068-score/transfer-2026-10-14-0907-attempt.cpp\"\n#undef main\n#include <cassert>\n\nnode make_node(int score, int penalty, int id) {\n    node result;\n    result.score = score;\n    result.penalty = penalty;\n    result.id = id;\n    return result;\n}\n\nint main() {\n    node a = make_node(100, 99, 1), b = make_node(90, 1, 9);\n    assert(cmp(a, b) && !cmp(b, a));\n    a = make_node(100, 5, 1); b = make_node(100, 10, 9);\n    assert(cmp(a, b) && !cmp(b, a));\n    a = make_node(100, 5, 9); b = make_node(100, 5, 1);\n    assert(cmp(a, b) && !cmp(b, a));\n    b = a;\n    assert(!cmp(a, a) && !cmp(a, b) && !cmp(b, a));\n    vector<node> empty;\n    sort(empty.begin(), empty.end(), cmp);\n    assert(empty.empty());\n    vector<node> single(1, a);\n    sort(single.begin(), single.end(), cmp);\n    assert(single[0].id == 9);\n    vector<node> mixed;\n    mixed.push_back(make_node(90, 0, 6));\n    mixed.push_back(make_node(100, 10, 3));\n    mixed.push_back(make_node(100, 10, 4));\n    mixed.push_back(make_node(100, 20, 1));\n    mixed.push_back(make_node(100, 10, 4));\n    sort(mixed.begin(), mixed.end(), cmp);\n    int expected[] = {4, 4, 3, 1, 6};\n    for (int i = 0; i < 5; ++i) assert(mixed[i].id == expected[i]);\n    cout << \"7 comparator/vector groups PASS\" << endl;\n}\n"
+    },
+    {
+      "name": "count_of_primes.cpp",
+      "path": "count_of_primes.cpp",
+      "size": 320,
+      "code": "#include <stdio.h>\n#include <stdlib.h>\n\n\nint main(){\n  char a[10000];\n  int b[128]={0};\n  fgets(a,10000,stdin);\n  int i=0;\n  while(a[i] != '\\0' && a[i] != '\\n'){\n    b[(int)a[i++]]++;\n  }\n  for(int i=0;i<128;i++){\n    if(b[i]!=0){\n        for(int j=0;j<b[i];j++)printf(\"%c\",i);\n    }\n  }printf(\"\\n\");\n  \n  \n  return 0;\n}"
     },
     {
       "name": "delayed-2026-10-05-attempt.cpp",
@@ -380,6 +818,78 @@
       "path": "problems/course/000-initial-diagnostic/dp.cpp",
       "size": 288,
       "code": "#include <iostream>\nusing namespace std;\nint n;\nint a[1000];\nint js(int i){\n    if(i == 0 || i == 1) return 1;\n    else if(a[i] != 0) return a[i];\n    else{\n        a[i] = js(i-1) + js(i-2);\n        return a[i];\n    }\n}\nint main(){\n    cin >> n;\n    cout << js(n) << endl;\n    return 0;\n}"
+    },
+    {
+      "name": "edited-2-2026-11-05-0841.cpp",
+      "path": "problems/course/026-complete-knapsack/attempts/edited-2-2026-11-05-0841.cpp",
+      "size": 470,
+      "code": "\n\n#include <iostream>\n#include <vector>\n#define ll long long\n\nusing namespace std;\n\nint main(){\n    int n,w;\n    cin >> n >> w;\n    vector<ll int> weight(n),value(n),dp(w+1);\n    for(int i=0;i<n;i++)cin >> weight[i] >> value[i];\n    for(int i=1;i<=w;i++){\n        dp[i]=0;\n        for(int j=0;j<n;j++)\n            if(i-weight[j]>=0)\n                dp[i]=dp[i]>(dp[i-weight[j]]+value[j])?dp[i]:dp[i-weight[j]]+value[j];\n    }\n    cout << dp[w] << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "edited-2026-11-02-1815.cpp",
+      "path": "problems/course/023-min-cost-stairs/attempts/edited-2026-11-02-1815.cpp",
+      "size": 466,
+      "code": "#include <iostream>\n#include <vector>\n#define ll unsigned long long\nusing namespace std;\n\nint main(){\n    int n;\n    cin >> n;\n    vector<ll int> cost(n);\n    for(int i=0;i<n;i++){\n        cin >> cost[i];\n    }if(n==1){\n        cout << cost[0] << endl;\n        return 0;\n    }\n    vector<ll int> dp(n);\n    dp[0]=cost[0];dp[1]=cost[1];\n    for(int i=2;i<n;i++){\n        dp[i]=(dp[i-1]>dp[i-2]?dp[i-2]:dp[i-1])+cost[i];\n    }cout << dp[n-1] << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "edited-2026-11-05-0841.cpp",
+      "path": "problems/course/026-complete-knapsack/attempts/edited-2026-11-05-0841.cpp",
+      "size": 459,
+      "code": "\n\n#include <iostream>\n#include <vector>\n#define ll long long\n\nusing namespace std;\n\nint main(){\n    int n,w;\n    cin >> n >> w;\n    vector<ll int> weight(n),value(n),dp(w+1);\n    for(int i=0;i<n;i++)cin >> weight[i] >> value[i];\n    for(int i=1;i<=w;dp[i++]=0){\n        for(int j=0;j<n;j++)\n            if(i-weight[j]>=0)\n                dp[i]=dp[i]>(dp[i-weight[j]]+value[j])?dp[i]:dp[i-weight[j]]+value[j];\n    }\n    cout << dp[w] << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "edited-2026-11-14-2213.cpp",
+      "path": "problems/course/033-nonadjacent-maximum/attempts/edited-2026-11-14-2213.cpp",
+      "size": 543,
+      "code": "#include <iostream>\n#include <vector>\n#define ll long long\n\nusing namespace std;\n\nint main(){\n    ll int n;\n    cin >> n;\n    vector<ll int> a(n),dp(n);\n    for(ll int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    if(n==0){\n        cout << 0 << endl;\n        return 0;\n    }dp[0]=a[0]>0?a[0]:0;\n    if(n==1){\n       cout << (a[0] > 0 ? a[0] : 0) << endl;\n       return 0; \n    }dp[1]=a[0]>a[1]?a[0]:a[1];\n\n    for(ll int i=2;i<n;i++){\n        dp[i]=dp[i-2]+a[i]>dp[i-1]?dp[i-2]+a[i]:dp[i-1];\n\n    }\n    cout << dp[n-1] << endl;\n\n    return 0;\n}"
+    },
+    {
+      "name": "edited-2026-11-26-1735.cpp",
+      "path": "problems/online-judges/ccpc-jingzhou-l/attempts/edited-2026-11-26-1735.cpp",
+      "size": 886,
+      "code": "#include <iostream>\n#include <vector>\n#define ll long long \nusing namespace std;\nll calc(const ll &k,const ll &b,const ll &d){\n    ll p=1;\n    while(p*2<=k){p*=2;}\n    return p*b+(k-p)*(b>d?d:b);\n}\n\nint main(){\n    ll int T;\n    cin >> T;\n    vector<ll> ans(T);\n    for(ll int i=0;i<T;i++){\n        ll int x,b,d;\n        cin >> x >> b >> d;\n        ans[i]=0;\n        if(x<=b){continue;}\n        ll left=1,right=x;\n        while(left<=right){\n            ll mid=(left+right)/2;\n            ll tmp=calc(mid,b,d);\n            if(tmp>=x){\n                right=mid-1;\n                ans[i]=mid;\n            }if(tmp<x){\n                left=mid+1;\n            }\n        }ans[i]=left-1;\n    }\n    for(int i=0;i<T;i++){\n        cout << ans[i] << endl;\n    }\n\n\n    return 0;\n}\n\n//2\n//10 11 2 -> 0 x<=b\n//4 2 3 -> 1 x>b\n//最坏是x-1刀，就是有x的长度母棍却要求1子棍的情况。\n"
+    },
+    {
+      "name": "edited-2026-12-02-1710.cpp",
+      "path": "problems/course/030-stream-kth-largest/edited-2026-12-02-1710.cpp",
+      "size": 663,
+      "code": "#include <iostream>\n#include <vector>\n#include <queue>\n#include <functional>\n\nusing namespace std;\ntypedef priority_queue<int,vector<int>,greater<int> > pq_;\n\nint main(){\n    ios::sync_with_stdio(false);\n    int n,k;\n    cin >> n >> k;\n    pq_ pq;\n    // queue<int> ans;\n    for(int i=0;i<n;i++){\n        int tmp;\n        cin >> tmp;\n        cin.tie(0);\n        if(k==0){cout << \"NA\\n\";continue;}\n        pq.push(tmp);\n        \n        if((int)pq.size()==k+1)pq.pop();\n        if((int)pq.size()==k){\n            // ans.push(pq.top());\n            cout << pq.top() << \"\\n\";\n            \n        }else {\n            cout << \"NA\\n\";\n        }\n    }\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "edited-2d-2026-11-07-1358.cpp",
+      "path": "problems/course/026-complete-knapsack/attempts/edited-2d-2026-11-07-1358.cpp",
+      "size": 1005,
+      "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n#define ll long long\ntypedef vector<vector<ll int> > mapp;\n\nint main(){\n    ll int n,backpack;\n    cin >> n >> backpack;\n    mapp dp(n+1,vector<ll int>(backpack+1));\n    mapp items(n,vector<ll int>(2));\n    for(int i=0;i<n;i++){\n        for(int j=0;j<2;j++){\n            cin >> items[i][j];\n        }\n    }\n    for(int i=1;i<=n;i++){\n        for(int j=0;j<=backpack;j++){\n            if(j-items[i-1][0]>=0){\n                dp[i][j]=\n                (dp[i][j-items[i-1][0]]+items[i-1][1] > dp[i-1][j]) ?\n                dp[i][j-items[i-1][0]]+items[i-1][1] : dp[i-1][j];\n                dp[i][j]=\n                dp[i][j]>dp[i-1][j-items[i-1][0]]+items[i-1][1]?\n                dp[i][j]:dp[i-1][j-items[i-1][0]]+items[i-1][1];\n            }else {\n                unsigned int ny=j-1>=0?j-1:0;\n                dp[i][j]=dp[i-1][j]>dp[i][ny]?dp[i-1][j]:dp[i][ny];\n            }\n        }\n    }\n    cout << dp[n][backpack] << endl;\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "fast_buggy.cpp",
+      "path": "problems/course/016-binary-search/variants/2026-10-27-first-at-least/tests/fast_buggy.cpp",
+      "size": 756,
+      "code": "#include <iostream>\n#include <vector>\n// #include <cstdlib>\n// #include <ctime>\n\nusing namespace std;\n\nint main(){\n    int n,t;\n    cin >> n >> t;\n    vector<int> a(n),q(t),ans(t);\n    for(int i=0;i<n;i++)cin >> a[i];\n    for(int i=0;i<t;i++){\n        cin >> q[i];\n        int left=0,right=n-1,mid;\n        ans[i]=-1;\n        while(left<right){\n            mid=(left+right)/2;\n            if(a[mid]>=q[i]){\n                ans[i]=mid+1;\n                right=mid-1;\n            }else {\n                if(a[mid]<q[i]){\n                    left=mid+1;\n                }\n            }\n        }\n    }\n    // srand((unsigned)time(nullptr));\n    for(int i=0;i<t;i++){\n        // if(rand()%5==0)ans[i]+=1;\n        cout << ans[i] << endl;\n    }\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "fast.cpp",
+      "path": "problems/course/016-binary-search/variants/2026-10-27-first-at-least/tests/fast.cpp",
+      "size": 757,
+      "code": "#include <iostream>\n#include <vector>\n// #include <cstdlib>\n// #include <ctime>\n\nusing namespace std;\n\nint main(){\n    int n,t;\n    cin >> n >> t;\n    vector<int> a(n),q(t),ans(t);\n    for(int i=0;i<n;i++)cin >> a[i];\n    for(int i=0;i<t;i++){\n        cin >> q[i];\n        int left=0,right=n-1,mid;\n        ans[i]=-1;\n        while(left<=right){\n            mid=(left+right)/2;\n            if(a[mid]>=q[i]){\n                ans[i]=mid+1;\n                right=mid-1;\n            }else {\n                if(a[mid]<q[i]){\n                    left=mid+1;\n                }\n            }\n        }\n    }\n    // srand((unsigned)time(nullptr));\n    for(int i=0;i<t;i++){\n        // if(rand()%5==0)ans[i]+=1;\n        cout << ans[i] << endl;\n    }\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "fibonacci_recursive.cpp",
+      "path": "fibonacci_recursive.cpp",
+      "size": 510,
+      "code": "#include <iostream>\n\nlong long fibonacci(int n) {\n    if (n == 0) {\n        return 0;\n    }\n    if (n == 1) {\n        return 1;\n    }\n    return fibonacci(n - 1) + fibonacci(n - 2);\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n\n    if (n < 1 || n > 40) {\n        std::cout << \"n must be between 1 and 40\\n\";\n        return 0;\n    }\n\n    for (int i = 0; i < n; ++i) {\n        if (i > 0) {\n            std::cout << ' ';\n        }\n        std::cout << fibonacci(i);\n    }\n    std::cout << '\\n';\n\n    return 0;\n}\n"
+    },
+    {
+      "name": "fin-2026-11-14-2213.cpp",
+      "path": "problems/course/033-nonadjacent-maximum/attempts/fin-2026-11-14-2213.cpp",
+      "size": 569,
+      "code": "#include <iostream>\n#include <vector>\n#define ll long long\n\nusing namespace std;\n\nint main(){\n    ll int n;\n    cin >> n;\n    vector<ll int> a(n),dp(n);\n    for(ll int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    if(n==0){\n        cout << 0 << endl;\n        return 0;\n    }dp[0]=a[0]>0?a[0]:0;\n    if(n==1){\n       cout << (a[0] > 0 ? a[0] : 0) << endl;\n       return 0; \n    }dp[1]=a[0]>a[1]?a[0]:a[1];\n    dp[1]=dp[1]>0?dp[1]:0;\n    for(ll int i=2;i<n;i++){\n        dp[i]=dp[i-2]+a[i]>dp[i-1]?dp[i-2]+a[i]:dp[i-1];\n\n    }\n    cout << dp[n-1] << endl;\n\n    return 0;\n}"
+    },
+    {
+      "name": "gen.cpp",
+      "path": "problems/course/016-binary-search/variants/2026-10-27-first-at-least/tests/gen.cpp",
+      "size": 1729,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cstdlib>\n#include <cstdio>\n\nusing namespace std;\nint type_1(const int &i);\n\nbool istrue(const int& a,const int& b){\n    return a < b ? true : false; \n}\n\nint main(int argc/*core legal val:1,2,3 */,char* argv[]){\n    int seed;\n    if(argc==2){\n        seed=atoi(argv[1]);\n    }else {cout << \"PLZ INPUT VALID VALUE.\\n\" << endl;return 0;}\n    srand(seed);\n    // flag:\n    if(seed <= 0 || seed >= 3){\n        seed%=3;\n    }\n    \n    int redirector;\n    if(seed==0)redirector=9;\n    if(seed==1)redirector=5;\n    if(seed==2)redirector=0;\n    type_1(redirector);\n    // if(type_1(redirector)){\n    //     system(\"mkfile 0k output.txt\");\n    //     cout << \"file isnt exist,creating...\\n\" << endl;\n    //     goto flag;\n    // }\n\n\n    return 0;\n}\n\nint type_1(const int &i){\n    // FILE* f_p = fopen(\"output.txt\",\"w\");\n    // if(f_p == NULL)return 1;\n    int tmp = rand() % (10-i)+1,tmp_2=rand()%(10-i)+(rand()%4)+1;\n    printf(\"%d %d\\n\",tmp,tmp_2);\n    vector<int> tmp_3(tmp);\n    for(int times=0;times<tmp;times++){\n        tmp_3[times]=rand()%100-30;\n        if(i==5)tmp_3[times]=rand()%4-1;\n    }\n    sort(tmp_3.begin(),tmp_3.end(),istrue);\n    for(int times=0;times<tmp;times++){\n        printf(\"%d \",tmp_3[times]);\n    }\n    printf(\"\\n\");\n    for(int times=0;times<tmp_2-1;times++){\n        int tmp_4;\n        if(i==0){\n            if(times>=tmp_2/2) tmp_4=tmp_3[0]-rand()%10-1;\n            else { tmp_4=tmp_3[tmp-1]+rand()%10+1;}\n        }else if(i==5){\n            tmp_4=rand()%6-2;\n        }else {\n             tmp_4=rand()%100-30;\n            \n        }printf(\"%d \",tmp_4);\n    }printf(\"%d\",tmp_3[tmp-1]);\n    printf(\"\\n\");\n    // fclose(f_p);\n    return 0;\n}"
     },
     {
       "name": "namespace-probe.cpp",
@@ -416,6 +926,12 @@
       "path": "problems/contests/team-selection-2026/快速幂/solutions/solution-2026-10-08-0835.cpp",
       "size": 560,
       "code": "//tmp file.the code could be changed at any time.plz backup important code before it change.\n\n#include <iostream>\n#include <vector>\n#include <algorithm>\n#define ll long long\nusing namespace std;\n\nint main(){\n    ll int a,b,p;\n    cin >> a >> b >> p;\n    ll int result=1,base,exp;\n    exp=b;base=a;\n    base%=p;\n    while(exp!=0){\n        if(exp%2==0){\n            base=base*base;\n            base%=p;\n            exp/=2;\n        }else{\n            result*=base;\n            result%=p;\n            exp-=1;\n        }\n    }cout << result << endl;\n\n    return 0;\n}"
+    },
+    {
+      "name": "solution-2026-10-31-1037.cpp",
+      "path": "problems/course/023-min-cost-stairs/attempts/solution-2026-10-31-1037.cpp",
+      "size": 524,
+      "code": "#include <iostream>\n#include <vector>\n#define ll long long\n\nusing namespace std;\n\nint main(){\n    int n;\n    cin >> n;\n    vector<ll int> cost(n);\n    for(int i=0;i<n;i++){\n        cin >> cost[i];\n    }\n    vector<ll int> dp(n+1);\n    if(n==1){\n        cout << cost[0] << endl;\n        return 0;\n    }\n    dp[0]=(0);dp[1]=(cost[0]);\n    for(int i=2;i<=n;i++){\n        dp[i]=\n        ((dp[i-1]+cost[i-1])>(dp[i-2]+cost[i-1]))?\n        (dp[i-2]+cost[i-1]):(dp[i-1]+cost[i-1]);\n    }\n    cout << dp[n] << endl;\n\n    return 0;\n}"
     },
     {
       "name": "solution.cpp",
@@ -455,6 +971,30 @@
     },
     {
       "name": "solution.cpp",
+      "path": "problems/course/019-sliding-window-min-length/solution.cpp",
+      "size": 545,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\n\nint main(){\n    int n,q,left=0,right=0,ans=0,sum=0;\n    cin >> n >> q;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    bool count=0;\n    for(int i=0;i<n;i++){\n        sum+=a[right++];\n        while((sum>=q) && (left<=right)){\n            if(count==false)ans=right-left;\n            (ans>=(right-left))?(ans=right-left):1;\n            sum-=a[left++];\n            count=true;\n        }\n    }cout << ans << endl;\n    \n\n    return 0;\n}\n"
+    },
+    {
+      "name": "solution.cpp",
+      "path": "problems/course/022-greedy-two-person-boats/solution.cpp",
+      "size": 543,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nusing namespace std;\nbool istrue(const int& a,const int& b){\n    return a<b;\n}\n\nint main(){\n    int n,w,left=0,right,ans=0;\n    cin >> n >> w;\n    right=n-1;\n    vector<int> a(n);\n\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    sort(a.begin(),a.end(),istrue);\n    while(left<=right){\n        if(a[left]+a[right]<=w){\n            ans++;\n            left++;right--;\n        }else {\n            ans++;\n            right--;\n        }\n    }cout << ans << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "solution.cpp",
+      "path": "problems/course/027-bracket-expression-check/solution.cpp",
+      "size": 757,
+      "code": "#include <iostream>\n#include <vector>\n#include <stack>\n\nusing namespace std;\n\nint main(){\n    int n;\n    bool istrue=1;\n    cin >> n;\n    stack<char> array;\n    for(int i=0;i<n;i++){\n        char tmp;\n        cin >> tmp;\n        if(tmp=='(' || tmp=='[' || tmp=='{'){\n            array.push(tmp);\n            continue;\n        }\n        else if(array.empty())istrue=0;\n        if(istrue==1){\n            if((tmp==')' && array.top()=='(') \n            || (array.top()=='{' && tmp=='}')\n            || (tmp==']' && array.top()=='[')){\n                array.pop();\n            }else {\n                istrue=0;\n            }\n        }\n    }\n    if(!array.empty())istrue=0;\n    if(istrue==1)cout << \"YES\" << endl;\n    else cout << \"NO\" << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "solution.cpp",
+      "path": "problems/course/029-dynamic-maximum/solution.cpp",
+      "size": 810,
+      "code": "#include <iostream>\n#include <queue>\n#include <vector>\n#define ll long long\n\nusing namespace std;\n\nint main(){\n    ll int n,tmp;\n    cin >> n;\n    priority_queue<ll int> aminos;\n    queue<ll int> ans;\n    for(int i=0;i<n;i++){\n        char a;\n        cin >> a;\n        switch(a){\n            case 'A':      \n                cin >> tmp;\n                aminos.push(tmp);\n                continue;\n            case 'Q':\n                if(!aminos.size()){cout << \"EMPTY\" << endl;}\n                else {\n                    cout << aminos.top() << endl;\n                }continue;\n            case 'R':\n                if(!aminos.size())continue;\n                else {\n                    aminos.pop();\n                }continue;\n            default:\n                break;   \n        }\n    }\n\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "solution.cpp",
       "path": "problems/online-judges/luogu/P1909-pencil-purchase/solution.cpp",
       "size": 399,
       "code": "#include <iostream>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    int a[3],b[3],tmp[3],ans;\n    for(int i=0;i<3;i++){\n        cin >> a[i] >> b[i];\n        if(n%a[i]!=0){\n            int j=n%a[i];\n            n+=(a[i]-j);\n        }\n        tmp[i]=(n/a[i])*b[i];\n    }ans=tmp[0];\n    for(int i=1;i<=2;i++){\n        ans = min(ans, tmp[i]);\n    }\n    cout << ans << endl;\n    return 0;\n}"
@@ -472,16 +1012,28 @@
       "code": "#include <iostream>\n#include <stack>\nusing namespace std;\nint main(){\n    stack<int> numbers;\n    int tmp;\n    while(1){\n        cin >> tmp;\n        if(tmp!=0){\n            numbers.push(tmp);\n        }else break;\n    }\n    while(!numbers.empty()){\n        cout << numbers.top() << \" \";\n        numbers.pop();\n    }cout << endl;\n    return 0;\n}"
     },
     {
+      "name": "stress_tester.cpp",
+      "path": "problems/course/030-stream-kth-largest/stress_tester.cpp",
+      "size": 974,
+      "code": "#include <iostream>\n#include <cstdlib>\n#include <cstdio>\n#include <ctime>\n#include <algorithm>\n\nusing namespace std;\n\nint main(int argc,char *argv[]){\n    if(argc!=2){cout << \"invaild input.\\n\";return 0;}\n    else {\n        ios::sync_with_stdio(false);\n        int tmp=atoi(argv[1]);\n        srand(tmp);\n        if(tmp%3==0){\n            int n=rand()%10+1,k=0;\n            cout << n << \" \" << k << endl;\n            for(int i=0;i<n;i++){\n                cout << rand()%20 << \" \";\n            }cout << endl;\n        }else if(tmp%3==1){\n            int n=rand()%100+1,k=n;\n            cout << n << \" \" << k << endl;\n            for(int i=0;i<n;i++){\n                cout << rand()%20-10 << \" \";\n            }cout << endl;\n        }else if(tmp%3==2){\n            int n=rand()%50+1,k=rand()%50+1;\n            cout << n << \" \" << k << endl;\n            for(int i=0;i<n;i++){\n                cout << rand()%7-3 << \" \";\n            }cout << endl;\n        }\n    }\n\n    return 0;\n}\n\n"
+    },
+    {
+      "name": "sum_of_factors.cpp",
+      "path": "sum_of_factors.cpp",
+      "size": 480,
+      "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\n\nbool istrue(const string &a,const string &b){\n  for(int i=0;i<(a.size()>b.size()?a.size():b.size());i++){\n   if(a[i]>b[i])return 0;\n   else if(a[i]<b[i])return 1;\n   else continue;\n  }\n}\n\nint main(){\n  vector<string> a(4);\n  a[0]=\"ENGLAND\";\n  a[1]=\"JAPAN\";\n  a[2]=\"CHINA\";\n  a[3]=\"GERMANY\";\n  sort(a.begin(),a.end(),istrue);\n  for(int i=0;i<4;i++){\n    cout << a[i] << endl;\n  }\n  \n  \n  return 0;\n}"
+    },
+    {
       "name": "tmp copy.cpp",
       "path": "tmp copy.cpp",
-      "size": 384,
-      "code": "//tmp file.the code could be changed at any time.plz backup important code before it change.\n\n#include <iostream>\n#include <vector>\n#include <queue>\n#include \"math.h\"\n#include <algorithm>\n#define ll long long\nusing namespace std;\n\n\nint main(){\n    double x;\n    freopen(\"myfile.txt\",\"w\",stdin);\n    char s[1024];\n    while(fgetc(s)!=NULL){\n        if()\n    }\n    printf(\"%.4f\",ans);\n}"
+      "size": 625,
+      "code": "//tmp file.the code could be changed at any time.plz backup important code before it change.\n\n#include <iostream>\n#include <vector>\n#include <queue>\n#include <cmath>\n#include <algorithm>\n#define ll long long\nusing namespace std;\n\n\nint main(){\n    int n,sum=0,len=0,goal,beg=0;\n    cin >> n >> goal;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){cin >> a[i];}\n    for(int i=0;i<n;i++){\n        sum+=a[i];len++;\n        if(sum>=goal){\n            for(int j=beg;sum>=goal;j++){\n                if()\n                sum-=a[j];len--;\n                beg=j;\n            }\n        }\n    }\n    cout << len << endl;\n    return 0;\n}\n\n"
     },
     {
       "name": "tmp.cpp",
       "path": "tmp.cpp",
-      "size": 570,
-      "code": "//tmp file.the code could be changed at any time.plz backup important code before it change.\n\n#include <iostream>\n#include <algorithm>\n#include <vector>\n#include <queue>\n#include <stack>\n\nusing namespace std;\n\nint main(){\n    int n,k,ans,sum=0;\n    cin >> n >> k;\n    vector<int> a(n);\n    for(int i=0;i<n;i++){\n        cin >> a[i];\n    }\n    for(int i=0;i<n;i++){\n        if(i-k>=0)sum-=a[i-k];\n        sum+=a[i];\n        if(i<(k-1))continue;\n        if(i==(k-1)){ans=sum;continue;}\n        if(i>(k-1) && ans<sum)ans=sum;\n    }\n    cout << ans << endl;\n\n    return 0;\n}"
+      "size": 575,
+      "code": "#include <iostream>\n#include <vector>\n\nusing namespace std;\n\nint main(){\n  string a,b;\n  bool istrue=1;\n  getline(cin,a);\n  getline(cin,b);\n  for(int i=0;i<a.size();i++){\n    if(a[i++]==b[0]){\n      istrue=1;\n      for(int j=1;j<b.size();j++){\n        if(a[i++]!=b[j]){\n          istrue=0;\n        }\n      }if(istrue){\n        cout << \"the pattern string:\" << b << \"is in the target string: \" << a << \", the location is: \" << i << endl;\n        return 0;\n      }\n    }\n  }\n \tcout << \"the pattern string is not \" << b <<  \" in the target string\" << a << endl;\n  \n  return 0;\n}"
     },
     {
       "name": "trees_atri.cpp",
@@ -494,6 +1046,18 @@
       "path": "problems/course/000-initial-diagnostic/trees.cpp",
       "size": 541,
       "code": "//Failed because dk how to eof.\n\n#include <iostream>\n#include <queue>\nusing namespace std;\nstruct node{\n    int data;\n    node* child[2];\n};\nint dfs(node* root){\n    if(root->child[0]==nullptr || root->child[1]==nullptr)return 0;\n    else return 1+max(dfs(root->child[0]),dfs(root->child[1]));\n}\n\n\n\nint main(){\n    queue<node> a;\n    queue<int> b;\n    while(1){\n        b.push(getchar());\n        if(b.back() == NULL)break;\n    }\n    node tmp;\n    for(int i=1;i<=b.size();i++){\n        tmp.data=b.front();\n        \n    }\n    \n    return 0;\n}"
+    },
+    {
+      "name": "with-getchar-guard.cpp",
+      "path": ".build/stack-027/with-getchar-guard.cpp",
+      "size": 677,
+      "code": "#include <iostream>\n#include <stdio.h>\n#include <vector>\n#include <stack>\n\nusing namespace std;\n\nint main(){\n    int n;\n    bool istrue=1;\n    cin >> n;\n    stack<char> array;\n    for(int i=0;i<n;i++){\n        char tmp;\n        tmp=getchar();\n        if(tmp=='(' || tmp=='[' || tmp=='{'){\n            array.push(tmp);\n        }\n        else if(array.empty()) { istrue=0; }\n        else if((tmp==')' && array.top()=='(') \n        || (array.top()=='{' && tmp=='}')\n         || (tmp==']' && array.top()=='[')){\n            array.pop();\n         }else {\n            istrue=0;\n         }\n    }\n    if(istrue==1)cout << \"YES\" << endl;\n    else cout << \"NO\" << endl;\n\n\n    return 0;\n}"
+    },
+    {
+      "name": "with-getchar.cpp",
+      "path": ".build/stack-027/with-getchar.cpp",
+      "size": 632,
+      "code": "#include <iostream>\n#include <stdio.h>\n#include <vector>\n#include <stack>\n\nusing namespace std;\n\nint main(){\n    int n;\n    bool istrue=1;\n    cin >> n;\n    stack<char> array;\n    for(int i=0;i<n;i++){\n        char tmp;\n        tmp=getchar();\n        if(tmp=='(' || tmp=='[' || tmp=='{'){\n            array.push(tmp);\n        }\n        else if((tmp==')' && array.top()=='(') \n        || (array.top()=='{' && tmp=='}')\n         || (tmp==']' && array.top()=='[')){\n            array.pop();\n         }else {\n            istrue=0;\n         }\n    }\n    if(istrue==1)cout << \"YES\" << endl;\n    else cout << \"NO\" << endl;\n\n\n    return 0;\n}"
     }
   ]
 }
