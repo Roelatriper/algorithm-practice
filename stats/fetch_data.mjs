@@ -5,7 +5,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 
 const ROOT = path.resolve(process.cwd());
-const IGNORE = new Set([".git", "node_modules", "stats"]);
+const IGNORE = new Set([".git", ".build", "node_modules", "stats"]);
 
 function collectCpp(dir, base = "") {
   const out = [];

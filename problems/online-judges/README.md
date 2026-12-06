@@ -1,6 +1,8 @@
 # 在线题库作答
 
-这里按平台保存独立在线题库作答。目前只有 [`luogu/`](luogu/)；目录名保留题号，题内保存真实 attempt、订正和 review。
+这里按平台保存平时散刷的独立在线题库单题（整场比赛与赛后补题统一归入 [`../contests/`](../contests/)）。
 
-这些题不会因为存在于仓库中就自动成为当前任务，选题仍由课程状态决定。
+当前已收录平台：
+- [`luogu/`](luogu/)：洛谷散刷与课程配套单题
 
+每道题均遵循 [`../README.md`](../README.md) 中的单题目录约定（`statement.md`、`review.md`、`attempts/`、`reviews/`、`tests/`、`variants/`）。题目存在于仓库中不等于当前待办，当前任务以 [`../../course/STATE.md`](../../course/STATE.md) 为准。

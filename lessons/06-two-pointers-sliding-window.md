@@ -35,7 +35,7 @@
 4. 检查两元素、无解、重复值、负数、答案在内侧和只能重复使用同一位置等边界。
 5. 由学生按配套题独立实现，报告用时，并提交至少三组输入、完整预期和测试理由。
 
-配套题：[`../problems/course/017-two-pointers-pair-sum/statement.md`](../problems/course/017-two-pointers-pair-sum/statement.md)。
+配套题：[`../problems/course/archive/stage3-models/017-two-pointers-pair-sum/statement.md`](../problems/course/archive/stage3-models/017-two-pointers-pair-sum/statement.md)。
 
 ## 新 C++ 语法
 
@@ -87,7 +87,7 @@
 2. 从第一个窗口到第二个窗口，哪个数离开，哪个数进入？
 3. 继续列出全部四个窗口的和，并给出最大值。
 
-回答正确后，学生独立完成配套定长题，记录用时。配套题：[`../problems/course/018-fixed-window-max-sum/statement.md`](../problems/course/018-fixed-window-max-sum/statement.md)。
+回答正确后，学生独立完成配套定长题，记录用时。配套题：[`../problems/course/archive/stage3-models/018-fixed-window-max-sum/statement.md`](../problems/course/archive/stage3-models/018-fixed-window-max-sum/statement.md)。
 
 ## 第 2 课次不定长窗口入口
 
@@ -102,7 +102,7 @@
 5. 用“每个元素至多进入窗口一次、离开窗口一次”解释 `O(n)`。
 6. 用含负数反例检查为什么正整数条件不能删除。
 
-配套题：[`../problems/course/019-sliding-window-min-length/statement.md`](../problems/course/019-sliding-window-min-length/statement.md)。在学生完成模型讨论前，不给循环嵌套方式或完整代码。
+配套题：[`../problems/course/archive/stage3-models/019-sliding-window-min-length/statement.md`](../problems/course/archive/stage3-models/019-sliding-window-min-length/statement.md)。在学生完成模型讨论前，不给循环嵌套方式或完整代码。
 
 ## 第 2 课次新 C++ 语法
 
@@ -171,7 +171,7 @@
 
 首次实现 14 分钟，核心方向为增量维护一个 `sum`，但从 `i=0` 访问 `a[i-k]` 越界，并用整数除法/取模条件混淆“第几个分组”和“下标是否合法”；答案初始化也在错误阶段执行。教师定位代码区域并逐项代入边界，最高帮助 4。学生最终自行分开未成窗、首次成窗和后续窗口，订正版通过检查器、固定边界和 1000 组随机对拍。
 
-三组自主测试覆盖全负数、`k=n` 和 `k=1`，最终全部实际通过；第一组经 1 级最小完整性追问补齐缺少的第 4 个元素。详细证据见 `../problems/course/018-fixed-window-max-sum/review.md` 与同题 `tests/`。下一步进入正整数不定长窗口。
+三组自主测试覆盖全负数、`k=n` 和 `k=1`，最终全部实际通过；第一组经 1 级最小完整性追问补齐缺少的第 4 个元素。详细证据见 `../problems/course/archive/stage3-models/018-fixed-window-max-sum/review.md` 与同题 `tests/`。下一步进入正整数不定长窗口。
 
 ## 10-20 工作间隙不定长窗口推演
 

@@ -55,12 +55,16 @@
 
 ## 代码文件约定
 
-- 题目根目录只保留稳定入口：`statement.md`、`attempt.cpp`、`solution.cpp`、`review.md`；不存在的角色可以省略。
-- `attempt.cpp`：学生首次或基线真实作答，不用订正版覆盖。
-- `solution.cpp`：学生订正后的最终版本或明确标注的教师参考实现。
-- `review.md`：记录用时、最高提示等级、第一错误点、最小反例、24 小时重写和 7 天迁移结果。
-- 有独立意义的后续真实作答放入 `attempts/attempt-YYYY-MM-DD-HHMM.cpp`；测试记录放入 `tests/`，阶段解答放入 `solutions/`，迁移题放入 `variants/`。不要把每次无实质变化的保存都升级成新快照。
-- 整场比赛题面只放入 `problems/contests/`；在线题库独立作答放入 `problems/online-judges/<platform>/`，避免与当前课程题混在同一层。
+- 题目根目录只保留稳定元文件与终版入口：`statement.md`（统一题面文件名）、`review.md`（复盘结论、用时、最高提示等级、第一错误点、最小反例与复查计划）、`solution.cpp`（可选：学生订正后的最终通过版或明确标注的教师参考实现）。不存在的角色可以省略。
+- 子目录统一使用复数形式、职责唯一：
+  - `attempts/`：首次学习轮的真实作答与当次订正，统一命名为 `attempt-YYYY-MM-DD-HHMM.cpp` 与 `edited-YYYY-MM-DD-HHMM.cpp`（同分钟多次订正可追加 `-v2` 等后缀，永不覆盖原稿）。
+  - `reviews/`：所有后期复习、24 小时闭卷重写、7 天复写及其当次订正，保留日期命名格式 `attempt-YYYY-MM-DD-HHMM.cpp` 与 `edited-YYYY-MM-DD-HHMM.cpp`。
+  - `tests/`：测试记录（`tests-YYYY-MM-DD*.md`）、样例输入输出（`.in`/`.out`）与本地对拍/生成器代码（如 `gen.cpp`、`brute.cpp`、`stress_tester.cpp`）。
+  - `variants/`：同模型小变式迁移题（每个变式建 `YYYY-MM-DD-<slug>/` 子目录，内部遵循同样的单题约定）。
+- 分区边界：
+  - `problems/course/`：课程训练题；早期已结束阶段的题目按阶段归档进 `problems/course/archive/stage*/`，当前活跃题保留在顶层。
+  - `problems/online-judges/<platform>/`：平时散刷的在线题库单题（如 `luogu/`）。
+  - `problems/contests/<contest>/`：整场比赛材料及赛后补题；场内有作答的题目统一按题号建子目录（如 `A/`、`L/`），内部遵循同样的单题约定。
 
 ## 工程与 Python 的自主操作证据
 

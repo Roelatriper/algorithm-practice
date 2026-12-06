@@ -27,7 +27,7 @@
 
 ## 配套练习入口
 
-`../problems/course/020-difference-range-add/statement.md`
+`../problems/course/archive/stage3-models/020-difference-range-add/statement.md`
 
 ## C++ 语法
 

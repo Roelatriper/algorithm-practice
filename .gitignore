@@ -7,6 +7,7 @@
 *.o
 *.obj
 *.out
+!problems/**/tests/*.out
 *.exe
 
 # Editor state: keep shared build and debug configurations
@@ -20,14 +21,14 @@
 *.log
 *~
 _site/
+/in.txt
+/diff_brute.txt
+/diff_fast.txt
 
 # Extensionless compiled binaries (gcc/clang default output)
 /attempt
 /tmp
 /dp
 /rewrite-*
-/problems/**/attempt
-/problems/**/stack-version
-/problems/**/rewrite-*
 count_of_primes.cpp
 sum_of_factors.cpp

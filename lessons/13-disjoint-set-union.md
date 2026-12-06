@@ -52,7 +52,7 @@
 ## 第二课次步骤（约 60 分钟）
 
 1. **031 24 小时闭卷重写（15～20 分钟）**：
-   - 关掉第 1 课次所有代码，限时重写 `031 动态连通性`（保存到 `problems/course/031-dynamic-connectivity/attempts/`）。
+   - 关掉第 1 课次所有代码，限时重写 `031 动态连通性`（保存到 `problems/course/031-dynamic-connectivity/reviews/`）。
    - 重点自检第 1 课次的四个易错点：
      1. `parent[1..n]` 独立初始化且包含 `n`；
      2. 区分点数 `n` 与操作数 `m`；
@@ -75,7 +75,7 @@
 
 ## 第二课次练习入口
 
-- 24 小时闭卷重写：[031 动态连通性](../problems/course/031-dynamic-connectivity/statement.md)（新稿放 `problems/course/031-dynamic-connectivity/attempts/`）。
+- 24 小时闭卷重写：[031 动态连通性](../problems/course/031-dynamic-connectivity/statement.md)（新稿放 `problems/course/031-dynamic-connectivity/reviews/`）。
 - 轻微迁移练习：[035 动态连通块统计](../problems/course/035-connected-components-count/statement.md)。
 
 ## 第二课次 C++03 语法与工程边界

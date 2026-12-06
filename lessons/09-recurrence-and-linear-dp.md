@@ -12,7 +12,7 @@
 
 ## 开课诊断
 
-读取 `../problems/course/000-initial-diagnostic/dp.cpp` 中已有的走楼梯记忆化递归，不改代码，先回答：
+读取 `../problems/course/archive/stage0-diagnostic/000-initial-diagnostic/dp.cpp` 中已有的走楼梯记忆化递归，不改代码，先回答：
 
 1. `js(i)` 返回值的准确含义是什么？
 2. `js(i)` 与前两个更小状态有什么关系？

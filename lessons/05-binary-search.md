@@ -35,7 +35,7 @@
 4. 由学生独立实现配套题，报告用时，并提交输入、完整预期与测试理由。
 5. 使用 C++03 兼容语法；需要的新语法首次出现时再解释。
 
-配套题：[`../problems/course/016-binary-search/statement.md`](../problems/course/016-binary-search/statement.md)。
+配套题：[`../problems/course/archive/stage3-models/016-binary-search/statement.md`](../problems/course/archive/stage3-models/016-binary-search/statement.md)。
 
 ## 10-14 第一次区间收缩
 
