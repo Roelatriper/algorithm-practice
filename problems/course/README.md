@@ -15,6 +15,7 @@
 | 027～028 | [`027-bracket-expression-check/`](027-bracket-expression-check/)、[`028-round-robin-completion/`](028-round-robin-completion/) | 栈与队列模拟 |
 | 029～030 | [`029-dynamic-maximum/`](029-dynamic-maximum/)、[`030-stream-kth-largest/`](030-stream-kth-largest/) | 堆与优先队列（Top-K） |
 | 031、035 | [`031-dynamic-connectivity/`](031-dynamic-connectivity/)、[`035-connected-components-count/`](035-connected-components-count/) | 并查集与连通块统计 |
+| 036 | [`036-tree-dfs-depth-and-parent/`](036-tree-dfs-depth-and-parent/) | 树的邻接表建树与 DFS 遍历 |
 | 033～034 | [`033-nonadjacent-maximum/`](033-nonadjacent-maximum/)、[`034-min-points-cover-intervals/`](034-min-points-cover-intervals/) | 赛前诊断：线性 DP 与区间贪心 |
 
 > 原 `032-weekly-short-contest-2026-11-13` 已迁至 [`../contests/weekly-short-2026-11-13/`](../contests/weekly-short-2026-11-13/)。
