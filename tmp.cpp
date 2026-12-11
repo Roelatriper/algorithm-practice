@@ -1,27 +1,31 @@
-#include <iostream>
-#include <vector>
-
-using namespace std;
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+int cmp(const void *a,const void *b){
+  return strcmp(*(const char**)a,*(const char**)b);
+}
 
 int main(){
-  string a,b;
-  bool istrue=1;
-  getline(cin,a);
-  getline(cin,b);
-  for(int i=0;i<a.size();i++){
-    if(a[i++]==b[0]){
-      istrue=1;
-      for(int j=1;j<b.size();j++){
-        if(a[i++]!=b[j]){
-          istrue=0;
-        }
-      }if(istrue){
-        cout << "the pattern string:" << b << "is in the target string: " << a << ", the location is: " << i << endl;
-        return 0;
+  char *name[]={"Follow me","BASIC","Great Wall","FORTRAN","Computer "};
+  //qsort(name,5,sizeof(name[0]),cmp);
+  //printf("The sorted strings are:\n");
+  for(int i=0;i<4;i++){
+    int flag=i;
+    for(int j=i+1;j<5;j++){
+      if(cmp(name+flag,name+j)>0){
+        flag=j;
       }
-    }
+    }char *tmp;
+  	tmp=*(name+i);
+    *(name+i)=*(name+flag);
+    *(name+flag)=tmp;
+  //  strcpy(tmp,name[i]);
+  // strcpy(name[i],name[flag]);
+  //  strcpy(name[flag],tmp);
   }
- 	cout << "the pattern string is not " << b <<  " in the target string" << a << endl;
-  
+  for(int i=0;i<5;i++){
+    printf("%s\n",*(name+i));
+  }
+ 
   return 0;
 }
