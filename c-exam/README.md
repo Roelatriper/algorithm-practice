@@ -1,0 +1,21 @@
+# 纯 C 上机考前短期支线（2026-12-22 闭卷）
+
+本目录独立于 `problems/` 竞赛主线，用于 2026-12-22 校内纯 C 语言闭卷上机考试冲刺。
+
+## 考试口径与编译红线
+
+- **日期**：2026-12-22（闭卷，时长待补充确认）
+- **环境**：经典 Dev-C++（MinGW GCC），明确允许 **C99**（宽容 C11）
+- **本地编译标准**：全程使用严格 ISO C99：
+  ```sh
+  clang -std=c99 -Wall -Wextra -fsanitize=address,undefined your_code.c -o .build/out
+  ```
+  不使用 C++ 语法（无 STL、`&` 引用、`new`/`delete`），不使用非标准 POSIX 扩展（如 `getline`、`strdup`）。
+- **核心强化项**：纯 C **指针操作**（结构体指针传参/交换、指针算术遍历、返回结点指针与 `NULL`、`Node **` 或返回新头指针、动态内存 `malloc`/`free`）、单链表增删查释放、手写归并排序与快速排序、文件读写与综合记录程序。
+- **提交与安全边界**：真实个人信息、校内原文档、Word 文件及 `.exe`/编译产物**不得入库**（编译输出统一放 `.build/`）。
+
+## 目录清单
+
+- `01-diagnostic-array-and-list/`：首练诊断英文双题（结构体数组两级选择排序+去重返回值分步验收；单链表建表+按编号查找+释放）
+  - `task1-array/statement.md`
+  - `task2-list/statement.md`
