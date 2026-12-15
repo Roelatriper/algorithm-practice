@@ -19,3 +19,5 @@
 - `01-diagnostic-array-and-list/`：首练诊断英文双题（结构体数组两级选择排序+去重返回值分步验收；单链表建表+按编号查找+释放）
   - `task1-array/statement.md`
   - `task2-list/statement.md`
+- `02-linked-list-insert-delete/`：单链表有序插入、按编号删除与释放（对比返回新头指针 vs 二级指针 `Node **` 改表头、空表/删头/删中/删尾/重复 ID 原地更新）
+  - `statement.md`
