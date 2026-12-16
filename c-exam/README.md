@@ -11,7 +11,7 @@
   clang -std=c99 -Wall -Wextra -fsanitize=address,undefined your_code.c -o .build/out
   ```
   不使用 C++ 语法（无 STL、`&` 引用、`new`/`delete`），不使用非标准 POSIX 扩展（如 `getline`、`strdup`）。
-- **核心强化项**：纯 C **指针操作**（结构体指针传参/交换、指针算术遍历、返回结点指针与 `NULL`、`Node **` 或返回新头指针、动态内存 `malloc`/`free`）、单链表增删查释放、手写归并排序与快速排序、文件读写与综合记录程序。
+- **核心强化项**：纯 C **指针操作**（结构体指针传参/交换、指针算术遍历、返回结点指针与 `NULL`、`Node **` 或返回新头指针、动态内存 `malloc`/`free`）、单链表增删查释放、手写归并排序与快速排序、**文件读写与综合记录程序（学生 12-16 确认必考且为重点）**。
 - **提交与安全边界**：真实个人信息、校内原文档、Word 文件及 `.exe`/编译产物**不得入库**（编译输出统一放 `.build/`）。
 
 ## 目录清单
@@ -21,3 +21,5 @@
   - `task2-list/statement.md`
 - `02-linked-list-insert-delete/`：单链表有序插入、按编号删除与释放（对比返回新头指针 vs 二级指针 `Node **` 改表头、空表/删头/删中/删尾/重复 ID 原地更新）
   - `statement.md`
+- `03-merge-and-quick-sort/`：纯 C 手写排序（禁用 `qsort`）
+  - `merge-sort/statement.md`（手写稳定归并排序：单次 `malloc` 临时缓冲区、闭区间 `[left, right]` 分治、剩余段收尾与回写边界）
