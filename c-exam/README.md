@@ -23,3 +23,4 @@
   - `statement.md`
 - `03-merge-and-quick-sort/`：纯 C 手写排序（禁用 `qsort`）
   - `merge-sort/statement.md`（手写稳定归并排序：单次 `malloc` 临时缓冲区、闭区间 `[left, right]` 分治、剩余段收尾与回写边界）
+  - `quick-sort/statement.md`（手写原地快速排序：`const Player *` 双关键字比较器、`Player *` 结构体交换、Hoare 双指针分区与区间严格缩小、有序/逆序/全相等防退化）
