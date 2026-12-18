@@ -24,3 +24,5 @@
 - `03-merge-and-quick-sort/`：纯 C 手写排序（禁用 `qsort`）
   - `merge-sort/statement.md`（手写稳定归并排序：单次 `malloc` 临时缓冲区、闭区间 `[left, right]` 分治、剩余段收尾与回写边界）
   - `quick-sort/statement.md`（手写原地快速排序：`const Player *` 双关键字比较器、`Player *` 结构体交换、Hoare 双指针分区与区间严格缩小、有序/逆序/全相等防退化）
+- `04-file-io-and-integrated/`：纯 C 文件读写与综合记录程序
+  - `file-io/statement.md`（纯 C 文件 I/O 专项：`fopen`/`fclose` 判空、`int` 接 `fgetc` 判 `EOF`、`fgets` 读含空格整行与剥 `\r\n`、`sscanf` 返回值过滤、空文件与末行无换行处理、结构体存盘与读回）

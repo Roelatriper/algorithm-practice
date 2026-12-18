@@ -82,6 +82,6 @@ int main(void){
     quick_sort_players(a,n);
     print_players(a,n);
     free(a);a=NULL;
-
+    
     return 0;
 }
