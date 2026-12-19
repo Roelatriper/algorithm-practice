@@ -1,0 +1,8 @@
+CS101 Final Roster
+103 Carol 85
+
+101 Alice 92
+malformed row
+102 Bob 70
+102 Bob 85
+104 Dave 60
