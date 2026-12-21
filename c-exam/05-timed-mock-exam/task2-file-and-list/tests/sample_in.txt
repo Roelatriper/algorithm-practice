@@ -1,0 +1,8 @@
+Winter Campus Weather Log
+203 North -15
+
+201 East 40
+bad entry here
+202 South 120
+202 South 135
+204 West -50
