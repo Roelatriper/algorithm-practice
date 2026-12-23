@@ -38,31 +38,32 @@ void print_stations(const Station *arr, int n);
 ### Function Specifications
 
 1. **`swap_station(Station *a, Station *b)`**
+
    - If `a == NULL || b == NULL || a == b`, safely do nothing.
    - Swaps the two `Station` structs pointed to by `a` and `b`.
-
 2. **`cmp_station(const Station *a, const Station *b)`**
+
    - Returns a negative integer if `*a` should appear before `*b`, a positive integer if `*a` should appear after `*b`, and `0` if all three keys are equal.
    - Total ordering:
      1. **Primary key**: `zone` in **ascending** lexicographical order (`strcmp`).
      2. **Secondary key**: when `zone` is identical, `temp` in **ascending** order (`a->temp < b->temp` comes first).
      3. **Tertiary key**: when both `zone` and `temp` are identical, `id` in **ascending** order (`a->id < b->id` comes first).
    - Must work safely across the full signed 32-bit `int` range (`INT_MIN` to `INT_MAX`) without signed integer overflow.
-
 3. **`quick_sort_stations(Station *arr, int n)`**
+
    - If `arr == NULL || n <= 1`, safely do nothing.
    - Sorts `arr[0 .. n - 1]` **in place** according to `cmp_station` using a **hand-written Quick Sort** (`0` heap allocations inside sort), calling `cmp_station` and `swap_station`.
    - Must handle already-sorted, reverse-sorted, and all-equal inputs up to `n = 50000` without $O(n^2)$ degradation or stack overflow.
-
 4. **`deduplicate_keep_max_temp(Station *arr, int n)`**
+
    - If `arr == NULL || n <= 0`, return `0`.
    - **Precondition**: `arr[0 .. n - 1]` is **already sorted** according to `cmp_station` (tests may call this function independently on pre-sorted arrays without calling your sort function).
    - **Task**: For each distinct `zone`, keep **only one** record — the one with the **maximum `temp`** in that `zone`.
    - **Tied-maximum rule**: If multiple records of the same `zone` tie for the maximum `temp`, keep the **last** one in the sorted order (equivalently, the one with the largest `id`).
    - **In-place compaction & return value**: Store the kept records contiguously in `arr[0 .. new_n - 1]`, preserving the `zone`-ascending order, and **return `new_n`**.
    - Do **not** print inside `deduplicate_keep_max_temp`.
-
 5. **`print_stations(const Station *arr, int n)`**
+
    - If `arr == NULL || n <= 0`, safely do nothing.
    - Traverses `arr[0 .. n - 1]` using a `const Station *` pointer and prints one record per line:
      ```text
