@@ -17,17 +17,20 @@
 
 ```text
 .
-├── course/       # 当前状态、课程路线、教学协议、会话记录和待决提案
-├── lessons/      # 按教学顺序编写的讲义
-├── problems/     # 学生作答与题目证据；内部按来源分区
-├── scripts/      # 跨 MacBook / WSL 的编译、运行和调试入口
-├── stats/        # 外部题库统计页，不作为课程进度的唯一依据
-├── .build/       # 本地构建与检查产物，已忽略，不提交
-├── tmp.cpp       # 当前临时工作文件，可随时变化
-└── AGENTS.md     # Tutor / Curator 的仓库维护规则
+├── course/          # 当前状态、课程路线、教学协议、按月归档的会话记录（sessions/YYYY-MM/）和待决提案
+├── lessons/         # 按教学顺序编写的讲义（001～022 与 H01）
+├── problems/        # 学生作答与题目证据；内部按来源分区
+├── archive/         # 已收官的短期支线归档（如 archive/c-exam/）
+├── python-learning/ # 旁支：Python 入门材料与待启动的桥接练习
+├── sci-learning/    # 旁支：LaTeX / 科研学习练习草稿
+├── scripts/         # 跨 MacBook / WSL 的 C/C++ 编译、运行和调试入口
+├── stats/           # 外部题库统计页，不作为课程进度的唯一依据
+├── .build/          # 本地构建与检查产物，已忽略，不提交
+├── tmp.cpp          # 当前临时工作文件，可随时变化
+└── AGENTS.md        # Tutor / Curator 的仓库维护规则
 ```
 
-`course/STATE.md` 是当前状态的唯一入口；详细历史留在 `course/sessions/` 和每题的 `review.md`，README 不重复维护易过期的进度。
+`course/STATE.md` 是当前状态的唯一入口；详细历史留在 `course/sessions/YYYY-MM/` 和每题的 `review.md`，README 不重复维护易过期的进度。
 
 ## 编译与运行
 
@@ -41,4 +44,4 @@
 
 ## 内容边界
 
-这里只保存算法课程所需材料。个人资料、学校文档、账号凭据和其他无关交付物应放在仓库外。
+个人隐私资料、学校涉密/身份原文档、账号凭据不入库；算法主线之外的个人技术旁支（如 `python-learning/`、`sci-learning/`）保持与主线目录隔离。

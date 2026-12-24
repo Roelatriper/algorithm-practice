@@ -28,7 +28,7 @@ Use Chinese by default. Teach at the student's current level and explain new C++
 
 A substantive session includes a lesson, exercise attempt, code diagnosis, assessment, or curriculum decision.
 
-1. Add one new record under `course/sessions/` using `course/sessions/TEMPLATE.md`. Use a sortable name such as `YYYY-MM-DD-HHMM-device-topic.md` so concurrent devices rarely collide.
+1. Add one new record under `course/sessions/YYYY-MM/` using `course/sessions/TEMPLATE.md`. Use a sortable name such as `YYYY-MM-DD-HHMM-device-topic.md` so concurrent devices rarely collide.
 2. Update `course/STATE.md` with only the durable current state: evidence, mastery changes, active lesson, blockers, and the next concrete action.
 3. Update `course/STUDENT_PROFILE.md` only when stable facts or long-term learning needs change.
 4. Summarize the files changed and remind the user to commit/push or sync when the environment does not do so automatically.

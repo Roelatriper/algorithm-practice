@@ -1,6 +1,6 @@
 # L 均衡切割 (Length-Balanced Cuts)
 
-来源：CCPC 荆州站正式赛（2026-11-15），题面见 [contests/ccpc-round-jingzhou/formal/ccpc_jingzhou_formal.md#l-均衡切割](../../contests/ccpc-round-jingzhou/formal/ccpc_jingzhou_formal.md)。
+来源：CCPC 荆州站正式赛（2026-11-15），题面见 [contests/ccpc-round-jingzhou/formal/ccpc_jingzhou_formal.md#l-均衡切割](../ccpc_jingzhou_formal.md)。
 
 Bobo 正在上木工课。今天的任务是把一根长度为 X 的木条切成若干根短木条，使每根木条的长度都不超过 B。
 

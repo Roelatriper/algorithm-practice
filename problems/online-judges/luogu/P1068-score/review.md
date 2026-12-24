@@ -3,7 +3,7 @@
 ## 原题记录（不覆盖）
 
 - 2026-09-28：独立用时 20 分钟，最高提示 0，学生报告 OJ AC。
-- 详细证据见 `../../../../course/sessions/2026-09-28-1647-macbook-p1068-cutoff.md`；原始 `attempt.cpp` 保留。
+- 详细证据见 `../../../../course/sessions/2026-09/2026-09-28-1647-macbook-p1068-cutoff.md`；原始 `attempt.cpp` 保留。
 
 ## 2026-10-05 延迟复查（进行中）
 

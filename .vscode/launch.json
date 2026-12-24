@@ -2,7 +2,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "C++ 图形调试（当前文件｜CodeLLDB）",
+            "name": "C/C++ 图形调试（当前文件｜CodeLLDB）",
             "type": "lldb",
             "request": "launch",
             "program": "${workspaceFolder}/.build/gui-debug/${fileBasenameNoExtension}",
@@ -13,7 +13,7 @@
             "preLaunchTask": "build current C++ file for debugging"
         },
         {
-            "name": "C++ 图形调试（从 in.txt 读入｜CodeLLDB）",
+            "name": "C/C++ 图形调试（从 in.txt 读入｜CodeLLDB）",
             "type": "lldb",
             "request": "launch",
             "program": "${workspaceFolder}/.build/gui-debug/${fileBasenameNoExtension}",
@@ -29,7 +29,7 @@
             "preLaunchTask": "build current C++ file for debugging"
         },
         {
-            "name": "C++ 普通运行（O2 编跑｜CodeLLDB）",
+            "name": "C/C++ 普通运行（O2 编跑｜CodeLLDB）",
             "type": "lldb",
             "request": "launch",
             "program": "${workspaceFolder}/.build/${fileBasenameNoExtension}",
@@ -38,6 +38,21 @@
             "terminal": "integrated",
             "stopOnEntry": false,
             "preLaunchTask": "build current C++ file"
+        },
+        {
+            "name": "C/C++ 图形调试（当前文件｜cpptools 备用）",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/.build/gui-debug/${fileBasenameNoExtension}",
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "osx": {
+                "MIMode": "lldb"
+            },
+            "preLaunchTask": "build current C++ file for debugging"
         }
     ]
 }

@@ -2,7 +2,7 @@
 
 ## 早期作答
 
-- 原始递归版：`attempt.cpp`，保留不修改；概念推导见 `../../../../course/sessions/2026-10-05-1115-macbook-fast-power-derivation.md`。
+- 原始递归版：`attempt.cpp`，保留不修改；概念推导见 `../../../../course/sessions/2026-10/2026-10-05-1115-macbook-fast-power-derivation.md`。
 - 10-05 与 10-07 提供过 2 级状态、不变量及因子配对讲解，尚无掌握证据。
 
 ## 2026-10-08 08:30：首次迭代作答
