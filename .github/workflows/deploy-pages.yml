@@ -42,6 +42,7 @@ jobs:
           mkdir -p _site/stats
           cp stats/index.html stats/data.json _site/
           cp stats/index.html stats/data.json _site/stats/
+          echo "algo.mikufans.cv" > _site/CNAME
 
       - name: Upload stats site
         uses: actions/upload-pages-artifact@v4
